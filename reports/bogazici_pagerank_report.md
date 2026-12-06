@@ -31,12 +31,12 @@ Five PageRank solvers—**Dense Power Iteration**, **Sparse Power Iteration**, *
 
 Following Cleve Moler's notation in Chapter 7 of *Experiments with MATLAB*, let $W$ be the sampled set of $n$ web pages. Define the binary $n \times n$ **connectivity matrix** $G$:
 
-$$
+```math
 G_{ij} = \begin{cases}
 1, & \text{if page } j \text{ contains a hyperlink to page } i \quad (i \neq j), \\
 0, & \text{otherwise.}
 \end{cases}
-$$
+```
 
 Columns index source pages ($j$) and rows index destination pages ($i$). The **out-degree** of page $j$ and **in-degree** of page $i$ are the column and row sums of $G$:
 
@@ -44,20 +44,20 @@ $$
 c_j = \sum_{i=1}^{n} G_{ij}, \qquad r_i = \sum_{j=1}^{n} G_{ij}.
 $$
 
-Define the diagonal scaling matrix $D$ with $D_{jj} = 1/c_j$ if $c_j > 0$ and $D_{jj} = 0$ if $c_j = 0$, and let $d \in \{0,1\}^n$ indicate **dangling nodes** ($d_j = 1 \iff c_j = 0$). For damping factor $p \in (0, 1)$ (default $p = 0.85$) and uniform teleportation probability $\delta = (1 - p)/n$, the **Google Markov transition matrix** $A \in \mathbb{R}^{n \times n}$ is:
+Define the diagonal scaling matrix $D$ with $D_{jj} = 1/c_j$ if $c_j > 0$ and $D_{jj} = 0$ if $c_j = 0$, and let $d \in \lbrace 0,1\rbrace^n$ indicate **dangling nodes** ($d_j = 1 \iff c_j = 0$). For damping factor $p \in (0, 1)$ (default $p = 0.85$) and uniform teleportation probability $\delta = (1 - p)/n$, the **Google Markov transition matrix** $A \in \mathbb{R}^{n \times n}$ is:
 
-$$
+```math
 A_{ij} = \begin{cases}
-\dfrac{p G_{ij}}{c_j} + \dfrac{1-p}{n}, & c_j > 0, \\[8pt]
+\dfrac{p G_{ij}}{c_j} + \dfrac{1-p}{n}, & c_j > 0, \\
 \dfrac{1}{n}, & c_j = 0.
 \end{cases}
-$$
+```
 
 Equivalently, in Moler's rank-one sparse decomposition:
 
-$$
+```math
 A = p G D + \mathbf{1} z^T, \qquad z_j = \begin{cases} (1-p)/n, & c_j > 0, \\ 1/n, & c_j = 0. \end{cases}
-$$
+```
 
 For any probability vector $x$ ($\mathbf{1}^T x = 1$), $z^T x = \frac{(1-p) + p\,d^T x}{n}$, yielding the sparsity-preserving matrix-vector action:
 
@@ -206,7 +206,7 @@ In `bogazici5000`, PageRank and in-degree are strongly—but far from perfectly�
 
 ### Experiment B: Damping Factor Sensitivity & Spectral Gap Closure
 
-Sweeping $p \in \{0.25, 0.50, 0.75, 0.85, 0.90, 0.95, 0.99\}$ on `bogazici5000` ($\varepsilon = 10^{-10}$):
+Sweeping $p \in \lbrace 0.25, 0.50, 0.75, 0.85, 0.90, 0.95, 0.99\rbrace$ on `bogazici5000` ($\varepsilon = 10^{-10}$):
 
 | Damping ($p$) | Iterations | Runtime (ms) | Residual $\|Ax-x\|_1$ | $|\lambda_2(p)|$ | Spearman $\rho$ vs. 0.85 | Top-20 Jaccard | Gini | #1 Ranked Page |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
@@ -315,9 +315,9 @@ Executed strictly on an offline copy of `bogazici5000` targeting a low-ranked pa
 1. **High-Authority vs. Low-Authority Endorsement**:
    - Adding **1 link from #1 Homepage** (`bogazici.edu.tr/tr`, PR = `1.79%`, $c = 152$) triples the target's PageRank to $1.505 \times 10^{-4}$ (**+194.8%**, jumping **+1,757 ranks** to **#1,994**).
    - Adding **1 link from a low-ranked page** (`koeri.boun.edu.tr/scripts/lst0.asp`, PR = $0.463 \times 10^{-4}$, $c = 2$) raises PageRank only to $0.642 \times 10^{-4}$ (**+25.7%**, **#3,195**). Even though the low-ranked page has 76× fewer out-links, the homepage link delivers **7.57× larger absolute PageRank gain**.
-2. **Outgoing-Link Dilution**: Progressively adding $k \in \{0, 5, 15, 30, 60, 120, 250\}$ extra outgoing links to the homepage ($c_{\text{hub}}: 153 \to 403$) smoothly erodes the target's gain from **+194.8%** ($1.50\text{ bps}$, Rank `#1,994`) down to **+73.9%** ($0.89\text{ bps}$, Rank `#2,837`), tracking the theoretical $p\,x_{\text{hub}}/c_{\text{hub}}$ inverse law.
+2. **Outgoing-Link Dilution**: Progressively adding $k \in \lbrace 0, 5, 15, 30, 60, 120, 250\rbrace$ extra outgoing links to the homepage ($c_{\text{hub}}: 153 \to 403$) smoothly erodes the target's gain from **+194.8%** ($1.50\text{ bps}$, Rank `#1,994`) down to **+73.9%** ($0.89\text{ bps}$, Rank `#2,837`), tracking the theoretical $p\,x_{\text{hub}}/c_{\text{hub}}$ inverse law.
 3. **Artificial Interconnected Cluster (Link Farm) Injection**:
-   - Injecting $m \in \{5, 10, 25, 50\}$ synthetic clique pages pointing to the target boosts target PageRank from **+188.6%** ($m=5$) to **+356.5%** ($m=50$, Rank `#1,080`) purely by harvesting uniform teleportation mass $\frac{1-p}{n+m}$ from the $m$ synthetic pages and funneling it to the target.
+   - Injecting $m \in \lbrace 5, 10, 25, 50\rbrace$ synthetic clique pages pointing to the target boosts target PageRank from **+188.6%** ($m=5$) to **+356.5%** ($m=50$, Rank `#1,080`) purely by harvesting uniform teleportation mass $\frac{1-p}{n+m}$ from the $m$ synthetic pages and funneling it to the target.
    - Adding a reciprocal loop (`Target ↔ Clique`) yields only a modest incremental bump (`+367.6%` at $m=50$), whereas securing just **1 incoming link from the #1 hub** into the clique delivers a sharp extra surge (e.g. **+291.9%** vs. **+188.6%** at $m=5$, jumping to Rank `#1,318`).
 4. **Link Removal Robustness**: Removing the top 3 incoming hub links from Rank #3 (`cbs.bogazici.edu.tr/rehber`, `in = 3,936`) reduces its PageRank by only **-1.46%** (`Rank #3` unchanged), showing how heavily distributed footer support buffers globally linked pages against single-edge removal.
 
