@@ -22,7 +22,7 @@ from src.storage import load_dataset_artifacts
 
 logger = logging.getLogger(__name__)
 
-# Cleve Moler, Experiments in MATLAB, Ch. 7, Figure 7.1 (6-page tiny Web)
+# Cleve Moler, Experiments with MATLAB, Ch. 7, Figure 7.1 (6-page tiny Web)
 MOLER_TINY_URLS = [
     "http://www.alpha.com",
     "http://www.beta.com",
@@ -64,7 +64,7 @@ def validate_moler_tiny_web(output_path: str | Path | None = None) -> dict[str, 
     comparisons = compare_methods(results, reference_key="sparse_linear_system")
 
     ref_scores = results["sparse_linear_system"].scores
-    max_err_vs_pdf = float(np.max(np.abs(np.round(ref_scores, 4) - MOLER_TINY_EXPECTED)))
+    max_err_vs_pdf = max(float(np.max(np.abs(np.round(result.scores, 4) - MOLER_TINY_EXPECTED))) for result in results.values())
 
     in_deg = np.asarray(G.sum(axis=1)).ravel().astype(int)
     out_deg = np.asarray(G.sum(axis=0)).ravel().astype(int)

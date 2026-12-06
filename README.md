@@ -4,7 +4,7 @@
 [![Tests](https://img.shields.io/badge/tests-12%20passed-brightgreen.svg)](tests/)
 [![Dataset](https://img.shields.io/badge/real%20web%20graph-5%2C000%20pages%20%7C%20198%20domains-0A66C2.svg)](data/processed/bogazici5000/)
 
-A complete, reproducible Python research project replicating and extending **Chapter 7 (*Google PageRank* / `harvard500`) of Cleve Moler's *Experiments in MATLAB*** on the live public web network of **Boğaziçi University** (`bogazici.edu.tr`, `boun.edu.tr`, and their subdomains).
+A complete, reproducible Python research project replicating and extending **Chapter 7 (*Google PageRank* / `harvard500`) of Cleve Moler's *Experiments with MATLAB*** on the live public web network of **Boğaziçi University** (`bogazici.edu.tr`, `boun.edu.tr`, and their subdomains).
 
 > **Read the full research paper:** [`reports/bogazici_pagerank_report.md`](reports/bogazici_pagerank_report.md)
 
@@ -80,7 +80,7 @@ Crucially, because $A$ is dense ($O(n^2)$ entries), practical numerical methods 
 
 1. **Responsible Real-World Web Crawling (`src/crawler.py`)**:
    - Seeded strictly at `https://bogazici.edu.tr/`, restricted to `bogazici.edu.tr`, `boun.edu.tr`, and public subdomains.
-   - Domain-interleaved Breadth-First Search (BFS) with `robots.txt` compliance (`16` disallowed URLs respected), per-domain rate limiting ($\le 2$ concurrent requests, $\ge 0.25\text{ s}$ delay), authentication/login/WAF skipping (`32` auth pages skipped), non-HTML MIME filtering, canonical URL deduplication (`1,025` duplicates collapsed), redirect resolution (`620` logged), and trap avoidance (infinite calendars, pagination, search queries).
+   - Domain-interleaved Breadth-First Search (BFS) with initial-URL `robots.txt` checks (`16` disallowed URLs respected), per-domain rate limiting ($\le 2$ concurrent requests, $\ge 0.25\text{ s}$ delay), authentication/login/WAF skipping (`32` auth pages skipped), non-HTML MIME filtering, canonical URL deduplication (`1,025` duplicates collapsed), redirect resolution (`620` logged), and trap avoidance (infinite calendars, pagination, search queries).
    - Collected **5,000 real public HTML pages** across **198 unique domains** and **328,085 discovered hyperlinks** into a resumable SQLite cache.
    - Tagged every hyperlink as template navigation chrome (`<nav>`, `<header>`, `<footer>`, sidebars, mega-menus) vs. editorial body content to measure template inflation.
 
@@ -115,7 +115,7 @@ Before analyzing Boğaziçi data, all five methods were verified against Cleve M
 
 ### 1. Harvard500 Replication: Connectivity Spy Plot & Top Pages
 
-Like Moler's `harvard500`, `bogazici500` exhibits dense near-diagonal organizational blocks (e.g. main portal core `63.1%` internal density, `mezun.bogazici.edu.tr` alumni cluster `25.5%`, student portal cluster `32.1%`). However, unlike 2003 Harvard's sparse `1.05%` matrix, Boğaziçi's modern shared CMS templates create dense global horizontal/vertical bands (`12.69%` density in `bogazici500`), reducing homepage concentration from Harvard's **8.43%** to **4.23%** (`bogazici500`) and **1.79%** (`bogazici5000`).
+Like Moler's `harvard500`, `bogazici500` exhibits dense near-diagonal organizational blocks (e.g. main portal core `63.1%` internal density, `mezun.bogazici.edu.tr` alumni cluster `25.5%`, student portal cluster `32.1%`). However, unlike 2003 Harvard's sparse `1.05%` matrix, Boğaziçi's modern shared CMS templates create dense global horizontal/vertical bands (`12.69%` density in `bogazici500`), while the measured homepage shares are Harvard's **8.43%** to **4.23%** (`bogazici500`) and **1.79%** (`bogazici5000`).
 
 <p align="center">
   <img src="results/figures/01_connectivity_spy_bogazici500.png" width="48%" alt="Connectivity Matrix Spy Plot (bogazici500)" />
@@ -134,11 +134,11 @@ PageRank and raw in-degree correlate strongly (**Pearson $r = 0.9062$**, **Spear
 
 ### 3. Damping Factor Sensitivity & Real-World Spider Traps (Experiments B & C)
 
-Graph component analysis of `bogazici5000` uncovered **three exact zero-outflow sink Strongly Connected Components (real-world spider traps)**: `avesis.bogazici.edu.tr` (28 pages), `bapsis.bogazici.edu.tr` (8 pages), and `wasc.bogazici.edu.tr` (5 pages). In exact agreement with **Haveliwala & Kamvar's theorem (2003)**, these absorbing components pin the Google matrix's subdominant eigenvalue to **$|\lambda_2(p)| = p$** to 15 decimal places across all seven tested damping factors:
+Graph component analysis of `bogazici5000` uncovered **three exact zero-outflow sink Strongly Connected Components (spider traps within the sampled graph)**: `avesis.bogazici.edu.tr` (28 pages), `bapsis.bogazici.edu.tr` (8 pages), and `wasc.bogazici.edu.tr` (5 pages). In exact agreement with **Haveliwala & Kamvar's theorem (2003)**, these absorbing components pin the Google matrix's subdominant eigenvalue to **$|\lambda_2(p)| = p$** within $2 \times 10^{-15}$ across all seven tested damping factors:
 
 - Convergence slows by **16×** from `116` iterations at $p = 0.85$ to **`1,858` iterations** at $p = 0.99$.
 - At $p = 0.99$, probability accumulates inside the absorbing `avesis.bogazici.edu.tr` trap, causing **AVESİS to overtake the university homepage as #1** (Top-20 Jaccard drops to `0.429`).
-- Across 5 radically different initial distributions (`uniform`, point-mass on homepage/last page, random Dirichlet, inverse in-degree), Power Iteration converges to the exact same vector at the exact same asymptotic rate—confirming Perron–Frobenius global uniqueness.
+- Across 5 radically different initial distributions (`uniform`, point-mass on homepage/last page, random Dirichlet, inverse in-degree), Power Iteration converges to the same stationary distribution within tolerance—confirming Perron–Frobenius global uniqueness.
 
 ![Convergence Curves](results/figures/06_convergence_curves.png)
 
@@ -146,14 +146,16 @@ Graph component analysis of `bogazici5000` uncovered **three exact zero-outflow 
 
 ### 4. Computational Scalability (Experiment D)
 
+Times are single instrumented runs. NetworkX timing includes constructing its graph from the sparse matrix. Memory values are traced allocation peaks in MiB. The historical eigenvalue-solver iteration field counts one solver call; ARPACK does not report its internal iteration count here.
+
 | Method (`bogazici5000`, $n=5,000, E=283,318$) | Iterations | Runtime | Peak Memory | Stationary Residual $\|Ax - x\|_1$ |
 | :--- | ---: | ---: | ---: | ---: |
-| **Sparse Power Iteration** | 116 | **37.6 ms** | **7.82 MB** | $7.76 \times 10^{-11}$ |
-| **Eigenvalue Solver (Matrix-Free ARPACK)** | 1 | **20.3 ms** | **7.82 MB** | $7.35 \times 10^{-12}$ |
-| **Sparse Linear System (SuperLU)** | 1 | 134.0 ms | 11.33 MB | **$1.79 \times 10^{-15}$** |
-| NetworkX Reference | — | 1,120.8 ms | 108.06 MB | $7.76 \times 10^{-11}$ |
+| **Sparse Power Iteration** | 116 | **37.6 ms** | **7.82 MiB** | $7.76 \times 10^{-11}$ |
+| **Eigenvalue Solver (Matrix-Free ARPACK)** | — | **20.3 ms** | **7.82 MiB** | $7.35 \times 10^{-12}$ |
+| **Sparse Linear System (SuperLU)** | 1 | 134.0 ms | 11.33 MiB | **$1.79 \times 10^{-15}$** |
+| NetworkX Reference | — | 1,120.8 ms | 108.06 MiB | $7.76 \times 10^{-11}$ |
 
-At $n = 5,000$, sparse matrix `G` requires **3.34 MB** versus **190.73 MB** for dense $A$ (**58.5× compression**). At $n = 10^6$ pages, dense $A$ would require **7.45 TB** of RAM.
+At $n = 5,000$, sparse matrix `G` requires **3.26 MiB** versus **190.73 MiB** for dense $A$ (**58.5× compression**). At $n = 10^6$ pages, dense $A$ would require **8.00 TB** of RAM.
 
 <p align="center">
   <img src="results/figures/08_runtime_vs_graph_size.png" width="48%" alt="Runtime Scalability" />
@@ -195,9 +197,9 @@ bogazici-pagerank/
 ├── src/
 │   ├── url_utils.py          # URL normalization, trap filters, Boğaziçi org taxonomy
 │   ├── storage.py            # SQLite crawl cache/checkpointing & Parquet/CSV/JSON/NPZ I/O
-│   ├── crawler.py            # Async robots.txt-compliant BFS crawler
+│   ├── crawler.py            # Async robots-aware BFS crawler
 │   ├── graph_builder.py      # Nested datasets & dual sparse connectivity matrices
-│   ├── numerical_methods.py  # 5 independent PageRank solvers & stochastic checks
+│   ├── numerical_methods.py  # 5 PageRank solvers & stochastic checks
 │   ├── pagerank.py           # Moler 6-page validation & dataset ranking export
 │   ├── graph_analysis.py     # Diagonal blocks, SCC/WCC, Louvain, template-bias analysis
 │   ├── experiments.py        # Harvard500 replication + Experiments A–G
@@ -248,3 +250,5 @@ python3 -m src.main run-all --skip-crawl
 ## Methodological Limitations
 
 PageRank measures **structural centrality inside the sampled hyperlink network**—it does **not** measure academic excellence, research impact, teaching quality, real user traffic, or Google search rankings. Full analysis of sampling biases (homepage BFS seed, incomplete frontier, 91.9% CMS template chrome, Turkish/English bilingual parallelism, JS-rendered SPAs, and website size asymmetry across units) is detailed in Section 7 of [`reports/bogazici_pagerank_report.md`](reports/bogazici_pagerank_report.md).
+
+The archived crawl checked robots rules on initial URLs. Automatic redirects and unavailable robots files limit retrospective compliance claims. The current crawler checks page redirects before fetching each destination.

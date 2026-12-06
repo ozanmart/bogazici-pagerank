@@ -110,11 +110,12 @@ def run_analysis_pipeline(
         if want("harvard")
         else json.loads((experiments_dir / f"harvard_replication_{harvard_ds}.json").read_text())
     )
-    largest_rep = (
-        run_harvard_replication(processed_dir, experiments_dir, largest_ds, p=p_default, tol=tol)
-        if (largest_ds != harvard_ds and want("harvard"))
-        else harvard_rep
-    )
+    largest_rep = harvard_rep
+    if largest_ds != harvard_ds:
+        if want("harvard"):
+            largest_rep = run_harvard_replication(processed_dir, experiments_dir, largest_ds, p=p_default, tol=tol)
+        elif do_visualize:
+            largest_rep = json.loads((experiments_dir / f"harvard_replication_{largest_ds}.json").read_text())
 
     exp_a = (
         experiment_a_pagerank_vs_indegree(processed_dir, experiments_dir, largest_ds, p=p_default, tol=tol)

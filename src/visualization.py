@@ -504,7 +504,7 @@ def plot_scalability_runtime_and_memory(exp_d: dict[str, Any], figures_dir: Path
             label=METHOD_LABELS.get(method, method),
         )
     ax1.set_xlabel("Number of Pages n (log scale)")
-    ax1.set_ylabel("Measured Peak Python Memory (MB, log scale)")
+    ax1.set_ylabel("Measured Peak Python Memory (MiB, log scale)")
     ax1.set_title("(a) Measured Peak Memory Consumption")
     ax1.legend(fontsize=8.2)
 
@@ -537,7 +537,7 @@ def plot_scalability_runtime_and_memory(exp_d: dict[str, Any], figures_dir: Path
             fontweight="bold",
         )
     ax2.set_xlabel("Number of Pages n (log scale)")
-    ax2.set_ylabel("Matrix Memory Footprint (MB, log scale)")
+    ax2.set_ylabel("Matrix Memory Footprint (MiB, log scale)")
     ax2.set_title("(b) Dense vs. Sparse Matrix Storage Requirements")
     ax2.legend()
 

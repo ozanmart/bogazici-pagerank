@@ -1,12 +1,12 @@
 # Boğaziçi PageRank: Numerical Linear Algebra and Empirical Web Graph Analysis of Boğaziçi University
 
-**A Replication and Extension of Cleve Moler's *Experiments in MATLAB* Chapter 7 (`harvard500`)**
+**A Replication and Extension of Cleve Moler's *Experiments with MATLAB* Chapter 7 (`harvard500`)**
 
 ---
 
 ## Executive Summary
 
-This study replicates and substantially extends Cleve Moler's classic *Harvard500* PageRank experiment (*Experiments in MATLAB*, Chapter 7) using real-world public web data responsibly crawled from **Boğaziçi University** (`bogazici.edu.tr`, `boun.edu.tr`, and their public subdomains). Starting from `https://bogazici.edu.tr/`, a resumable, `robots.txt`-compliant, domain-interleaved Breadth-First Search (BFS) crawler collected **5,000 public HTML pages** spanning **198 unique Boğaziçi domains/subdomains** and **328,085 discovered hyperlinks**. From this cached crawl, four nested datasets were constructed offline with full internal hyperlink reconstruction:
+This study replicates and substantially extends Cleve Moler's classic *Harvard500* PageRank experiment (*Experiments with MATLAB*, Chapter 7) using real-world public web data responsibly crawled from **Boğaziçi University** (`bogazici.edu.tr`, `boun.edu.tr`, and their public subdomains). Starting from `https://bogazici.edu.tr/`, a resumable, robots-aware, domain-interleaved Breadth-First Search (BFS) crawler collected **5,000 public HTML pages** spanning **198 unique Boğaziçi domains/subdomains** and **328,085 discovered hyperlinks**. From this cached crawl, four nested datasets were constructed offline with full internal hyperlink reconstruction:
 
 | Dataset | Pages ($n$) | Directed Edges ($E$) | Density ($E/n^2$) | Dangling Nodes | Unique Domains | Content-Only Edges |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -15,21 +15,21 @@ This study replicates and substantially extends Cleve Moler's classic *Harvard50
 | `bogazici1000` | 1,000 | 71,989 | 7.199% | 26 (2.6%) | 107 | 4,094 |
 | `bogazici5000` | 5,000 | 283,318 | 1.133% | 40 (0.8%) | 198 | 23,007 |
 
-Five independent PageRank solvers—**Dense Power Iteration**, **Sparse Power Iteration**, **Sparse Linear System** ($(I - pGD)y = \mathbf{1}$), **Eigenvalue Solvers** (dense `eig` and matrix-free ARPACK `eigs`), and **NetworkX**—were implemented, unit-tested against Moler's 6-page Tiny Web (matching published 4-decimal scores with zero discrepancy), and cross-validated across all four Boğaziçi datasets to within $\|x_{\text{method}} - x_{\text{ref}}\|_1 \le 3.4 \times 10^{-10}$.
+Five PageRank solvers—**Dense Power Iteration**, **Sparse Power Iteration**, **Sparse Linear System** ($(I - pGD)y = \mathbf{1}$), **Eigenvalue Solvers** (dense `eig` and matrix-free ARPACK `eigs`), and **NetworkX**—were implemented, unit-tested against Moler's 6-page Tiny Web (matching published 4-decimal scores with zero discrepancy), and cross-validated across all four Boğaziçi datasets to within $\|x_{\text{method}} - x_{\text{ref}}\|_1 \le 3.41 \times 10^{-10}$.
 
 ### Key Empirical Findings
 
-1. **Homepage dominance persists—but is far less extreme than Harvard500**: `https://bogazici.edu.tr/tr` ranks **#1** across all four nested datasets (`5.44%` in `bogazici100`, `4.23%` in `bogazici500`, `2.73%` in `bogazici1000`, `1.79%` in `bogazici5000`). In 2003's `harvard500`, `www.harvard.edu` held **8.43%**—roughly **2×** Boğaziçi homepage's `4.23%` share in `bogazici500`—because Boğaziçi's modern shared CMS templates distribute massive cross-linking across hundreds of institutional portals simultaneously (`density = 12.69%` vs. Harvard500's `1.05%`).
+1. **Homepage dominance persists—but is far less extreme than Harvard500**: `https://bogazici.edu.tr/tr` ranks **#1** across all four nested datasets (`5.44%` in `bogazici100`, `4.23%` in `bogazici500`, `2.73%` in `bogazici1000`, `1.79%` in `bogazici5000`). In 2003's `harvard500`, `www.harvard.edu` held **8.43%**—roughly **2×** Boğaziçi homepage's `4.23%` share in `bogazici500`. Shared templates are one possible contributor to the observed density difference (`density = 12.69%` vs. Harvard500's `1.05%`).
 2. **Incoming-link count does not determine #1 PageRank**: In `bogazici5000`, `https://cbs.bogazici.edu.tr/rehber` (`in = 3,936`) and `https://sanaltur.bogazici.edu.tr/` (`in = 3,923`) have **more incoming links** than the homepage (`in = 3,850`), yet the homepage ranks **#1** (`1.79%` vs. `1.43%` and `1.40%`). Even more strikingly, `https://avesis.bogazici.edu.tr/` ranks **#6** (`0.69%`) with only **116** incoming links (518th by in-degree), outranking portals with >1,200 in-links.
-3. **Real-world absorbing sink traps force $|\lambda_2(p)| = p$ exactly**: Spectral analysis on `bogazici5000` reveals **three closed non-dangling strongly connected components (sink SCCs)** with zero outgoing edges to the rest of the graph: `avesis.bogazici.edu.tr` (28 pages), `bapsis.bogazici.edu.tr` (8 pages), and `wasc.bogazici.edu.tr` (5 pages). In exact agreement with Haveliwala & Kamvar's theorem, these closed sinks pin the Google matrix's subdominant eigenvalue to $|\lambda_2(p)| = p$ to 15 decimal places, inflating convergence from **116 iterations** at $p=0.85$ to **1,858 iterations** at $p=0.99$, where `avesis.bogazici.edu.tr/` actually **overtakes the university homepage as #1**.
+3. **Real-world absorbing sink traps force $|\lambda_2(p)| = p$ exactly**: Spectral analysis on `bogazici5000` reveals **three closed non-dangling strongly connected components (sink SCCs)** with zero outgoing edges to the rest of the graph: `avesis.bogazici.edu.tr` (28 pages), `bapsis.bogazici.edu.tr` (8 pages), and `wasc.bogazici.edu.tr` (5 pages). In exact agreement with Haveliwala & Kamvar's theorem, these closed sinks pin the Google matrix's subdominant eigenvalue to $|\lambda_2(p)| = p$ within $2 \times 10^{-15}$, inflating convergence from **116 iterations** at $p=0.85$ to **1,858 iterations** at $p=0.99$, where `avesis.bogazici.edu.tr/` actually **overtakes the university homepage as #1**.
 4. **Modern institutional CMS templates account for 91.9% of hyperlinks**: Stripping semantic navigation chrome (`<nav>`, `<header>`, `<footer>`, sidebars, mega-menus) removes **260,311 of 283,318 edges (91.88%)**, collapsing rank correlation with full-graph PageRank to Spearman $\rho = 0.052$ (Top-20 overlap `7/20`).
-5. **Sparse matrix-free methods dominate scalability**: At $n = 5,000$, sparse `G` uses **3.34 MB** versus **190.73 MB** for dense $A$ (**58.5× smaller**). Sparse Power Iteration (`37.6 ms`, `7.82 MB`) and matrix-free ARPACK `eigs` (`20.3 ms`, `7.82 MB`) outperform `networkx.pagerank` (`1,120.8 ms`, `108.1 MB`) by **30–55×**, while the sparse direct linear solver reaches machine-precision stationary residual (`1.79 × 10^-15`) in `134.0 ms`.
+5. **Sparse matrix-free methods dominate scalability**: At $n = 5,000$, sparse `G` uses **3.26 MiB** versus **190.73 MiB** for dense $A$ (**58.5× smaller**). Sparse Power Iteration (`37.6 ms`, `7.82 MiB`) and matrix-free ARPACK `eigs` (`20.3 ms`, `7.82 MiB`) outperform `networkx.pagerank` (`1,120.8 ms`, `108.1 MiB`) by **30–55×**, while the sparse direct linear solver reaches machine-precision stationary residual (`1.79 × 10^-15`) in `134.0 ms`.
 
 ---
 
 ## 1. Mathematical Formulation & Spectral Theory
 
-Following Cleve Moler's notation in Chapter 7 of *Experiments in MATLAB*, let $W$ be the sampled set of $n$ web pages. Define the binary $n \times n$ **connectivity matrix** $G$:
+Following Cleve Moler's notation in Chapter 7 of *Experiments with MATLAB*, let $W$ be the sampled set of $n$ web pages. Define the binary $n \times n$ **connectivity matrix** $G$:
 
 $$
 G_{ij} = \begin{cases}
@@ -67,10 +67,10 @@ $$
 
 ### Markov Chains, Perron–Frobenius Theorem, and Eigenvalues
 
-- **Column-Stochasticity & Positivity**: Every column of $A$ sums to 1 ($\sum_{i=1}^n A_{ij} = 1$), verified numerically across all datasets to deviation $\le 2.2 \times 10^{-16}$. Because $p < 1$, every entry satisfies $A_{ij} \ge (1-p)/n > 0$, making $A$ strictly positive (hence irreducible and aperiodic / primitive).
+- **Column-Stochasticity & Positivity**: Every column of $A$ sums to 1 ($\sum_{i=1}^n A_{ij} = 1$), with a maximum sparse column-sum deviation of $4.45 \times 10^{-16}$ or less across the four datasets. Because $p < 1$, every entry satisfies $A_{ij} \ge (1-p)/n > 0$, making $A$ strictly positive (hence irreducible and aperiodic / primitive).
 - **Existence and Uniqueness (Perron–Frobenius Theorem)**: Because $A > 0$ and column-stochastic, its spectral radius is $\rho(A) = 1$, $\lambda_1 = 1$ is a simple dominant eigenvalue ($1 = \lambda_1 > |\lambda_2| \ge \dots \ge |\lambda_n|$), and there exists a **unique** strictly positive stationary distribution vector $x > 0$ satisfying $Ax = x$ and $\sum_{i=1}^n x_i = 1$.
 - **Nonsingularity of Moler's Sparse Linear System**: Rewriting $Ax = x$ as $(I - pGD)x = (z^T x)\mathbf{1} = \gamma \mathbf{1}$, note that every column of $pGD$ has $L_1$ norm either $p$ or $0$, so $\|pGD\|_1 \le p < 1$ and $\rho(pGD) \le p < 1$. Thus $I - pGD$ is a strictly column-diagonally-dominant nonsingular **M-matrix**. Solving $(I - pGD)y = \mathbf{1}$ and normalizing $x = y / \sum_i y_i$ recovers the exact PageRank vector without forming $A$ or even computing $z$ explicitly.
-- **Convergence Rate & Spectral Gap**: Because the random-walk perturbation shifts non-dominant eigenvalues proportionally to $p$, $|\lambda_2(A)| \le p$. Power Iteration error decays asymptotically as $O(|\lambda_2|^k) = O(p^k)$. By **Haveliwala & Kamvar (2003)**, if the underlying link graph contains at least two closed non-dangling irreducible components (or a closed sink SCC distinct from the main component), then $|\lambda_2(A)| = p$ *exactly*.
+- **Convergence Rate & Spectral Gap**: Because the random-walk perturbation shifts non-dominant eigenvalues proportionally to $p$, $|\lambda_2(A)| \le p$. For probability vectors, teleportation cancels in the difference and the remaining stochastic update contracts the $L_1$ error to at most $p$ times its previous value per step: $\|x_k-x_*\|_1 \le p^k \|x_0-x_*\|_1$. By **Haveliwala & Kamvar (2003)**, if the underlying link graph contains at least two closed non-dangling irreducible components, then $|\lambda_2(A)| = p$ *exactly*.
 
 ---
 
@@ -193,11 +193,11 @@ Complete rankings for all four datasets are exported in `results/tables/<dataset
 
 ### Experiment A: PageRank vs. Incoming Links
 
-In `bogazici5000`, PageRank and in-degree are strongly—but far from perfectly—correlated: **Pearson $r = 0.9062$**, **Spearman $\rho = 0.8767$** ($p < 10^{-300}$). Crucially:
+In `bogazici5000`, PageRank and in-degree are strongly—but far from perfectly—correlated: **Pearson $r = 0.9062$**, **Spearman $\rho = 0.8767$**. Crucially:
 
 - **Highest in-degree $\neq$ highest PageRank**: `cbs.bogazici.edu.tr/rehber` (`in = 3,936`, Rank #3, `1.40%`) and `sanaltur.bogazici.edu.tr/` (`in = 3,923`, Rank #2, `1.43%`) both hold more incoming links than `bogazici.edu.tr/tr` (`in = 3,850`, Rank #1, `1.79%`). Both #2 and #3 are **dangling nodes (`out = 0`)** linked almost exclusively by high-out-degree footer templates across CMS pages, whereas `bogazici.edu.tr/tr` also receives concentrated authority from dedicated institutional subdomains with low out-degree.
 - **High PageRank despite modest in-degree**:
-  - `https://avesis.bogazici.edu.tr/` (**PR #6**, `0.693%`, vs. **In-Degree #518**, `in = 116`): sits at the hub of a **28-node closed sink SCC** whose internal linkers average only `29.4` out-links and never leak probability back to `bogazici.edu.tr`.
+  - `https://avesis.bogazici.edu.tr/` (**PR #6**, `0.693%`, vs. **In-Degree #518**, `in = 116`): sits at the hub of a **28-node closed sink SCC** in the sampled graph. Its incoming neighbors average `29.4` outgoing links. A surfer can still leave the component by teleporting.
   - `https://ia.bogazici.edu.tr/index.php` (**PR #15**, `0.242%`, vs. **In-Degree #1,185**, `in = 54`) and `about.php` (**PR #21**, `0.205%`, `in = 54`): linked tightly by focused `ia.bogazici.edu.tr` pages with mean out-degree just **`12.4`**, concentrating $p/12.4$ per link instead of $p/150$.
 - **High in-degree despite lower PageRank**:
   - `https://sayilarla.bogazici.edu.tr/` (**In-Degree #53**, `in = 585`, yet **PR #145**, `0.093%`) and `bogazici.edu.tr/tr/pages/kultur-ve-sanat/150` (**In-Degree #54**, `in = 578`, yet **PR #140**, `0.095%`): their linkers average **`148.7–150.1` outgoing links** (mega-menu pages), severely diluting transferred PageRank by $1/c_j$.
@@ -240,26 +240,28 @@ Tracking both $\|x^{(k+1)} - x^{(k)}\|_1$ and $\|Ax^{(k)} - x^{(k)}\|_1$ on loga
 
 ### Experiment D: Computational Scalability
 
+Times are single instrumented runs. NetworkX timing includes constructing its graph from the sparse matrix. Memory values are traced allocation peaks in MiB. The historical eigenvalue-solver iteration field counts one solver call; ARPACK does not report its internal iteration count here.
+
 Benchmarked across all four nested datasets ($p = 0.85$, $\varepsilon = 10^{-10}$, dense solver capped at $n \le 1,500$):
 
-| Dataset | Method | Iters | Runtime (ms) | Peak Mem (MB) | Residual $\|Ax-x\|_1$ | $\|x - x_{\text{lin}}\|_1$ |
+| Dataset | Method | Iters | Runtime (ms) | Peak Mem (MiB) | Residual $\|Ax-x\|_1$ | $\|x - x_{\text{lin}}\|_1$ |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
 | `bogazici500` | Dense Power Iteration | 46 | 2.75 | 3.84 | $5.97 \times 10^{-11}$ | $1.66 \times 10^{-10}$ |
 | `bogazici500` | Sparse Power Iteration | 46 | 3.06 | 0.87 | $5.97 \times 10^{-11}$ | $1.66 \times 10^{-10}$ |
 | `bogazici500` | Sparse Linear System | 1 | 5.27 | 1.27 | $1.28 \times 10^{-15}$ | $0.00$ |
-| `bogazici500` | Eigenvalue Solver (ARPACK) | 1 | 8.06 | 0.87 | $2.14 \times 10^{-15}$ | $4.58 \times 10^{-15}$ |
+| `bogazici500` | Eigenvalue Solver (ARPACK) | — | 8.06 | 0.87 | $2.14 \times 10^{-15}$ | $4.58 \times 10^{-15}$ |
 | `bogazici500` | NetworkX Reference | — | 113.02 | 11.00 | $5.97 \times 10^{-11}$ | $1.66 \times 10^{-10}$ |
 | `bogazici1000` | Dense Power Iteration | 84 | 8.61 | 15.31 | $7.18 \times 10^{-11}$ | $3.40 \times 10^{-10}$ |
 | `bogazici1000` | Sparse Power Iteration | 84 | 9.15 | 1.97 | $7.18 \times 10^{-11}$ | $3.40 \times 10^{-10}$ |
 | `bogazici1000` | Sparse Linear System | 1 | 11.36 | 2.85 | $1.11 \times 10^{-15}$ | $0.00$ |
-| `bogazici1000` | Eigenvalue Solver (ARPACK) | 1 | 11.79 | 1.97 | $1.89 \times 10^{-15}$ | $3.54 \times 10^{-15}$ |
+| `bogazici1000` | Eigenvalue Solver (ARPACK) | — | 11.79 | 1.97 | $1.89 \times 10^{-15}$ | $3.54 \times 10^{-15}$ |
 | `bogazici1000` | NetworkX Reference | — | 273.92 | 26.61 | $7.18 \times 10^{-11}$ | $3.40 \times 10^{-10}$ |
 | `bogazici5000` | **Sparse Power Iteration** | **116** | **37.56** | **7.82** | **$7.76 \times 10^{-11}$** | **$8.66 \times 10^{-11}$** |
 | `bogazici5000` | **Sparse Linear System** | **1** | **134.01** | **11.33** | **$1.79 \times 10^{-15}$** | **$0.00$** |
-| `bogazici5000` | **Eigenvalue Solver (ARPACK)** | **1** | **20.33** | **7.82** | **$7.35 \times 10^{-12}$** | **$1.76 \times 10^{-11}$** |
+| `bogazici5000` | **Eigenvalue Solver (ARPACK)** | — | **20.33** | **7.82** | **$7.35 \times 10^{-12}$** | **$1.76 \times 10^{-11}$** |
 | `bogazici5000` | NetworkX Reference | — | 1,120.79 | 108.06 | $7.76 \times 10^{-11}$ | $8.66 \times 10^{-11}$ |
 
-- **Why dense $A$ is infeasible at web scale**: Dense storage scales as $8n^2$ bytes and dense Power Iteration costs $O(k n^2)$ time. At $n=5,000$, dense $A$ already requires **190.73 MB** versus **3.34 MB** for sparse CSC `G` (**58.5× compression**). At $n = 10^6$ pages, dense $A$ requires **7.45 TB** (vs. `~0.17 GB` sparse); at Moler's 2004 Google scale ($n = 4 \times 10^9$), dense $A$ would demand **$1.19 \times 10^{11}$ GB (119 exabytes)**.
+- **Why dense $A$ is infeasible at web scale**: Dense storage scales as $8n^2$ bytes and dense Power Iteration costs $O(k n^2)$ time. At $n=5,000$, dense $A$ already requires **190.73 MiB** versus **3.26 MiB** for sparse CSC `G` (**58.5× compression**). At $n = 10^6$ pages, dense $A$ requires **8.00 TB** (vs. `~0.17 GiB at 15 edges/page` sparse); at Moler's 2004 Google scale ($n = 4 \times 10^9$), dense $A$ would demand **$1.19 \times 10^{11}$ GiB (128 exabytes)**.
 - **Complexity Comparison**: Sparse Power Iteration runs in **$O(k(E + n))$** time and **$O(E + n)$** memory with zero fill-in. Direct Sparse LU (`spsolve`) achieves machine precision ($10^{-15}$) in one shot and excels on $n \lesssim 5,000$, but suffers superlinear fill-in on larger irregular web graphs (already 3.6× slower than Sparse Power Iteration at $n = 5,000$). Matrix-free ARPACK (`eigs`) is remarkably fast (`20.3 ms`) at $n = 5,000$ via Krylov acceleration, while **Sparse Power Iteration** remains the most predictable, memory-lean workhorse for massive graphs ($n \gg 10^5$).
 
 ![Runtime Scalability](../results/figures/08_runtime_vs_graph_size.png)
@@ -302,7 +304,7 @@ Excluding links inside `<nav>`, `<header>`, `<footer>`, `<aside>`, and menu/side
 
 - **Rank Collapse**: Pearson correlation drops to $r = 0.261$, Spearman rank correlation collapses to **$\rho = 0.052$**, $L_1$ distance is `1.457`, and Top-20 overlap falls to just **`7/20`** (`Jaccard = 0.212`).
 - **Template-Inflated Pages**: `bogazici.edu.tr/tr`, `sanaltur.bogazici.edu.tr/`, `cbs.bogazici.edu.tr/rehber`, `ulasim-park/138`, and `bilgiislem.bogazici.edu.tr/tr` lose substantial PageRank once site-wide header/footer navigation is removed.
-- **Subtle Empirical Artifact in Content-Only Mode**: When header/footer chrome is stripped, links inside *body-level* boilerplate widgets—specifically the KVKK privacy-notice modal (`kisisel-verilerin-korunmasi/155`, jumping to `18.32%`) and embedded university event calendar widgets (`takvim.bogazici.edu.tr/tr`, `16.17%`)—become massive residual sinks. This proves that modern web templates permeate both semantic chrome *and* body-level UI components!
+- **Subtle Empirical Artifact in Content-Only Mode**: When header/footer chrome is stripped, links inside *body-level* boilerplate widgets—specifically the KVKK privacy-notice modal (`kisisel-verilerin-korunmasi/155`, jumping to `18.32%`) and embedded university event calendar widgets (`takvim.bogazici.edu.tr/tr`, `16.17%`)—become massive residual sinks. This suggests that modern web templates permeate both semantic chrome *and* body-level UI components!
 
 ![Template vs Content Links](../results/figures/15_template_vs_content_links.png)
 
@@ -337,7 +339,7 @@ Comparing nested datasets (`bogazici100` $\subset$ `bogazici500` $\subset$ `boga
 1. **Which Boğaziçi University web pages are the most central?**
    `https://bogazici.edu.tr/tr` (#1, `1.79%`), followed by site-wide utility hubs `sanaltur.bogazici.edu.tr/` (#2, `1.43%`), `cbs.bogazici.edu.tr/rehber` (#3, `1.40%`), `kisisel-verilerin-korunmasi/155` (#4, `1.26%`), `ulasim-park/138` (#5, `0.99%`), and major institutional portals `avesis.bogazici.edu.tr/` (#6, `0.69%`), `bilgiislem.bogazici.edu.tr/tr` (#7, `0.60%`), `buyem.bogazici.edu.tr/` (#8, `0.45%`), `bogazici.edu.tr/en` (#9, `0.42%`), and `arastirma.bogazici.edu.tr/` (#12, `0.34%`).
 2. **Does the university homepage dominate the ranking, as Harvard's homepage did?**
-   Yes in rank (#1 across all four nested datasets), **no in magnitude**: Harvard's homepage held `8.43%` (5× #2) in `harvard500`, whereas Boğaziçi's homepage holds `4.23%` in `bogazici500` (only 1.3× #2) and `1.79%` in `bogazici5000` (1.25× #2), due to universal CMS footer/header cross-linking across Boğaziçi's modern web infrastructure.
+   Yes in rank (#1 across all four nested datasets), **no in magnitude**: Harvard's homepage held `8.43%` (5× #2) in `harvard500`, whereas Boğaziçi's homepage holds `4.23%` in `bogazici500` (only 1.3× #2) and `1.79%` in `bogazici5000` (1.25× #2) in these two samples. The comparison cannot isolate the effect of templates from differences in crawl strategy, institution, and year.
 3. **Which organizational units form densely connected communities?**
    Louvain community detection ($Q = 0.7207$) identifies tightly bound communities around the main `bogazici.edu.tr` portal (`772` pages), Alumni & campus media (`mezun`, `541`), Office of Research (`arastirma`, `183`, 96% pure), Boğaziçi'nde Bilim (`210`, 100% pure), School of Foreign Languages (`yadyok`, `276`, 92% pure), Scientific Research Projects (`bapproje`, `121`), and closed departmental/system subgraphs (`avesis`, `bapsis`, `wasc`).
 4. **How different is PageRank from simple incoming-link counting?**
@@ -345,13 +347,13 @@ Comparing nested datasets (`bogazici100` $\subset$ `bogazici500` $\subset$ `boga
 5. **How does the damping factor affect ranking and convergence?**
    Higher $p$ sharpens concentration (Gini `0.159` $\to$ `0.742`), amplifies sink traps (`avesis` overtakes the homepage at $p=0.99$), and closes the spectral gap $1 - |\lambda_2(p)| = 1 - p$, causing iteration counts to explode from `15` ($p=0.25$) to `116` ($p=0.85$) and `1,858` ($p=0.99$).
 6. **Which numerical method provides the best balance between accuracy and computational efficiency?**
-   **Sparse Power Iteration** offers the best overall balance of $O(k(E+n))$ time, $O(E+n)$ memory (`7.82 MB`, `37.6 ms` at $n=5,000$), trivial implementation, and predictable scalability to millions of pages. For moderate graphs ($n \lesssim 10^4$) requiring machine precision ($10^{-15}$), **Moler's Sparse Linear System** (`134 ms`) or **matrix-free ARPACK `eigs`** (`20.3 ms`) are outstanding complements.
+   **Sparse Power Iteration** offers the best overall balance of $O(k(E+n))$ time, $O(E+n)$ memory (`7.82 MiB`, `37.6 ms` at $n=5,000$), trivial implementation, and predictable scalability to millions of pages. The direct solve achieved a stationary residual of $1.79 \times 10^{-15}$, compared with $7.35 \times 10^{-12}$ for ARPACK on the largest graph.
 7. **How well does the algorithm scale with increasing graph size?**
-   Sparse storage grows linearly with $E$ (`3.34 MB` at $n=5,000$, `58.5×` smaller than dense $A$), and sparse iteration runtime scales near-linearly with $k \cdot E$ (`1.2 ms` $\to$ `3.1 ms` $\to$ `9.2 ms` $\to$ `37.6 ms` from $n=100$ to $5,000$). Dense methods hit an $O(n^2)$ memory wall rapidly.
+   Sparse storage grows linearly with $E$ (`3.26 MiB` at $n=5,000$, `58.5×` smaller than dense $A$), and sparse iteration runtime scales near-linearly with $k \cdot E$ (`1.2 ms` $\to$ `3.1 ms` $\to$ `9.2 ms` $\to$ `37.6 ms` from $n=100$ to $5,000$). Dense methods hit an $O(n^2)$ memory wall rapidly.
 8. **How sensitive are the results to crawling strategy and sampled network?**
    Shared-URL rank ordering is fairly robust ($\rho = 0.875\text{–}0.967$), but Top-10/Top-20 membership shifts substantially (`Top-10 Jaccard = 0.333` from `100` to `5000`) as new subdomains and sink traps enter at deeper BFS horizons.
 9. **What interesting and unexpected patterns emerge from the real university web graph?**
-   (a) The astonishing dominance of shared CMS footer links (virtual tour, GIS directory, KVKK privacy page, parking info occupying Ranks #2–#5 and `91.9%` of all edges); (b) the discovery of three exact zero-outflow sink SCCs (`avesis`, `bapsis`, `wasc`) empirically realizing $|\lambda_2(p)| = p$ to 15 decimal places; (c) the near-complete institutional transition from `boun.edu.tr` (`12` crawled pages) to `bogazici.edu.tr` (`4,988` crawled pages); and (d) the prominence of bilingual Turkish/English parallel portals (`bogazici.edu.tr/tr` #1 vs. `/en` #9, `ulasim-park` #5 vs. `transportation-park` #10, KVKK #4 vs. `protection-of-personal-data` #11).
+   (a) The astonishing dominance of shared CMS footer links (virtual tour, GIS directory, KVKK privacy page, parking info occupying Ranks #2–#5 and `91.9%` of all edges); (b) the discovery of three exact zero-outflow sink SCCs (`avesis`, `bapsis`, `wasc`) empirically realizing $|\lambda_2(p)| = p$ within $2 \times 10^{-15}$; (c) the sample imbalance between `boun.edu.tr` (`12` crawled pages) and `bogazici.edu.tr` (`4,988` crawled pages); and (d) the prominence of bilingual Turkish/English parallel portals (`bogazici.edu.tr/tr` #1 vs. `/en` #9, `ulasim-park` #5 vs. `transportation-park` #10, KVKK #4 vs. `protection-of-personal-data` #11).
 
 ---
 
@@ -367,3 +369,7 @@ Comparing nested datasets (`bogazici100` $\subset$ `bogazici500` $\subset$ `boga
 6. **Redirects, Canonicalization & Legacy Domain Transition**: `620` redirects and `1,025` duplicate canonicals were collapsed, and several legacy `boun.edu.tr` URLs redirect to `bogazici.edu.tr` or timed out (`42` timeouts, `42` 502s, `64` 404s).
 7. **JavaScript-Rendered Links**: Standard HTML parsing (`httpx` + `lxml`) cannot discover client-side SPA routes or dynamically injected links, potentially causing JS-heavy apps (such as `sanaltur` and `cbs/rehber`) to appear as dangling nodes (`out = 0`).
 8. **Website Size Asymmetry Across Units**: Large CMS-driven portals (`yadyok` 253 pages, `mezun` 212, `bogazicindebilim` 209) accumulate higher *total* PageRank simply by publishing more pages, which is why all organizational tables report **page count** and **mean PageRank per page** alongside total PageRank.
+
+The archived crawl checked robots rules on initial URLs. Automatic redirects and unavailable robots files limit retrospective compliance claims. The current crawler checks page redirects before fetching each destination.
+
+Reference: Cleve Moler, *Experiments with MATLAB*, Chapter 7, “Google PageRank” ([MathWorks](https://www.mathworks.com/content/dam/mathworks/mathworks-dot-com/moler/exm/book.pdf#page=93)).

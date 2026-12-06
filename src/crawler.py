@@ -167,13 +167,14 @@ class RobotsCache:
                 rp.set_url(robots_url)
                 rp.parse(resp.text.splitlines())
                 self._parsers[origin] = rp
-            elif resp.status_code in (401, 403):
-                # RFC 9309: 401/403 on robots.txt implies full disallow
+            elif resp.status_code in (401, 403, 429) or resp.status_code >= 500:
+                # Conservatively skip origins with restricted or unavailable rules.
                 self._disallowed_origins.add(origin)
                 self._parsers[origin] = None
             else:
                 self._parsers[origin] = None
-        except Exception:
+        except httpx.HTTPError:
+            self._disallowed_origins.add(origin)
             self._parsers[origin] = None
 
 
@@ -263,96 +264,102 @@ class BogaziciCrawler:
         self, client: httpx.AsyncClient, seq: int, url: str, depth: int
     ) -> dict[str, Any]:
         """Fetch and parse a single URL with retries, robots.txt check, and rate limiting."""
-        parsed = urlparse(url)
-        host = (parsed.hostname or "").lower()
+        last_error = ""
+        for attempt in range(self.max_retries + 1):
+            try:
+                current = url
+                for hop in range(11):
+                    host = (urlparse(current).hostname or "").lower()
+                    allowed, reason = is_crawlable_url(current, self.allowed_root_domains, self.excluded_subdomains)
+                    if not allowed or not await self.robots.can_fetch(client, current):
+                        return {"seq": seq, "url": url, "depth": depth, "outcome": "skipped",
+                                "reason": reason if not allowed else "robots_disallowed"}
+                    async with self._domain_semaphores[host]:
+                        await self._rate_limit_domain(host)
+                        resp = await client.get(current, follow_redirects=False, timeout=self.timeout_seconds)
+                    if not resp.has_redirect_location:
+                        break
+                    current = normalize_url(resp.headers["location"], str(resp.url))
+                    if current is None or hop == 10:
+                        return {"seq": seq, "url": url, "depth": depth, "outcome": "skipped",
+                                "reason": "invalid_or_excessive_redirect"}
+                status = resp.status_code
+                final_url = normalize_url(str(resp.url)) or url
+                content_type = resp.headers.get("content-type", "")
 
-        can_go = await self.robots.can_fetch(client, url)
-        if not can_go:
-            return {"seq": seq, "url": url, "depth": depth, "outcome": "skipped", "reason": "robots_disallowed"}
+                if status in (429, 502, 503, 504) and attempt < self.max_retries:
+                    await asyncio.sleep(self.retry_backoff * (attempt + 1))
+                    continue
 
-        async with self._domain_semaphores[host]:
-            last_error = ""
-            for attempt in range(self.max_retries + 1):
-                await self._rate_limit_domain(host)
-                try:
-                    resp = await client.get(url, follow_redirects=True, timeout=self.timeout_seconds)
-                    status = resp.status_code
-                    final_url = normalize_url(str(resp.url)) or url
-                    content_type = resp.headers.get("content-type", "")
-
-                    if status in (429, 502, 503, 504) and attempt < self.max_retries:
-                        await asyncio.sleep(self.retry_backoff * (attempt + 1))
-                        continue
-
-                    if status in (401, 403):
-                        return {
-                            "seq": seq, "url": url, "depth": depth,
-                            "outcome": "skipped", "http_status": status,
-                            "final_url": final_url, "reason": f"http_{status}_restricted",
-                        }
-                    if status >= 400:
-                        return {
-                            "seq": seq, "url": url, "depth": depth,
-                            "outcome": "failed", "http_status": status,
-                            "final_url": final_url, "reason": f"http_{status}",
-                        }
-
-                    # Validate HTML content type
-                    ct_lower = content_type.lower()
-                    if "text/html" not in ct_lower and "application/xhtml+xml" not in ct_lower:
-                        return {
-                            "seq": seq, "url": url, "depth": depth,
-                            "outcome": "skipped", "http_status": status,
-                            "final_url": final_url, "reason": f"non_html_content_type:{ct_lower.split(';')[0]}",
-                        }
-
-                    # Check redirected final URL domain & crawlability
-                    ok_final, final_reason = is_crawlable_url(
-                        final_url, self.allowed_root_domains, self.excluded_subdomains
-                    )
-                    if not ok_final:
-                        return {
-                            "seq": seq, "url": url, "depth": depth,
-                            "outcome": "skipped", "http_status": status,
-                            "final_url": final_url, "reason": f"redirected_{final_reason}",
-                        }
-
-                    raw_bytes = resp.content
-                    if len(raw_bytes) > self.max_html_bytes:
-                        return {
-                            "seq": seq, "url": url, "depth": depth,
-                            "outcome": "skipped", "http_status": status,
-                            "final_url": final_url, "reason": "html_too_large",
-                        }
-
-                    html_text = resp.text
+                if status in (401, 403):
                     return {
-                        "seq": seq,
-                        "url": url,
-                        "depth": depth,
-                        "outcome": "fetched",
-                        "http_status": status,
-                        "final_url": final_url,
-                        "redirected": final_url != url,
-                        "content_type": content_type.split(";")[0].strip(),
-                        "html": html_text,
-                        "timestamp": _utc_now_iso(),
+                        "seq": seq, "url": url, "depth": depth,
+                        "outcome": "skipped", "http_status": status,
+                        "final_url": final_url, "reason": f"http_{status}_restricted",
+                    }
+                if status >= 400:
+                    return {
+                        "seq": seq, "url": url, "depth": depth,
+                        "outcome": "failed", "http_status": status,
+                        "final_url": final_url, "reason": f"http_{status}",
                     }
 
-                except (httpx.TimeoutException, httpx.ConnectError, httpx.RemoteProtocolError, httpx.ReadError) as exc:
-                    last_error = type(exc).__name__
-                    if attempt < self.max_retries:
-                        await asyncio.sleep(self.retry_backoff * (attempt + 1))
-                        continue
-                except Exception as exc:
-                    last_error = f"{type(exc).__name__}:{str(exc)[:80]}"
-                    break
+                # Validate HTML content type
+                ct_lower = content_type.lower()
+                if "text/html" not in ct_lower and "application/xhtml+xml" not in ct_lower:
+                    return {
+                        "seq": seq, "url": url, "depth": depth,
+                        "outcome": "skipped", "http_status": status,
+                        "final_url": final_url, "reason": f"non_html_content_type:{ct_lower.split(';')[0]}",
+                    }
 
-            return {
-                "seq": seq, "url": url, "depth": depth,
-                "outcome": "failed", "http_status": 0,
-                "final_url": "", "reason": last_error or "request_failed",
-            }
+                # Check redirected final URL domain & crawlability
+                ok_final, final_reason = is_crawlable_url(
+                    final_url, self.allowed_root_domains, self.excluded_subdomains
+                )
+                if not ok_final:
+                    return {
+                        "seq": seq, "url": url, "depth": depth,
+                        "outcome": "skipped", "http_status": status,
+                        "final_url": final_url, "reason": f"redirected_{final_reason}",
+                    }
+
+                raw_bytes = resp.content
+                if len(raw_bytes) > self.max_html_bytes:
+                    return {
+                        "seq": seq, "url": url, "depth": depth,
+                        "outcome": "skipped", "http_status": status,
+                        "final_url": final_url, "reason": "html_too_large",
+                    }
+
+                html_text = resp.text
+                return {
+                    "seq": seq,
+                    "url": url,
+                    "depth": depth,
+                    "outcome": "fetched",
+                    "http_status": status,
+                    "final_url": final_url,
+                    "redirected": final_url != url,
+                    "content_type": content_type.split(";")[0].strip(),
+                    "html": html_text,
+                    "timestamp": _utc_now_iso(),
+                }
+
+            except (httpx.TimeoutException, httpx.ConnectError, httpx.RemoteProtocolError, httpx.ReadError) as exc:
+                last_error = type(exc).__name__
+                if attempt < self.max_retries:
+                    await asyncio.sleep(self.retry_backoff * (attempt + 1))
+                    continue
+            except Exception as exc:
+                last_error = f"{type(exc).__name__}:{str(exc)[:80]}"
+                break
+
+        return {
+            "seq": seq, "url": url, "depth": depth,
+            "outcome": "failed", "http_status": 0,
+            "final_url": "", "reason": last_error or "request_failed",
+        }
 
     def _parse_html_page(self, fetch_res: dict[str, Any]) -> dict[str, Any]:
         """Parse fetched HTML into page metadata, canonical URL, and classified links."""
