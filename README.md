@@ -43,25 +43,25 @@ A page's **PageRank** is the long-run fraction of time this random surfer spends
 
 ### Linear Algebra & Markov Chain Formulation
 
-Let $G \in \{0, 1\}^{n \times n}$ be the sparse **connectivity matrix** of $n$ web pages:
+Let $G \in \lbrace 0, 1\rbrace^{n \times n}$ be the sparse **connectivity matrix** of $n$ web pages:
 
-$$
+```math
 G_{ij} = \begin{cases}
 1, & \text{if page } j \text{ links to page } i \quad (i \neq j), \\
 0, & \text{otherwise.}
 \end{cases}
-$$
+```
 
-Columns represent source pages ($j$) and rows represent destination pages ($i$). Let $c_j = \sum_{i=1}^n G_{ij}$ be the out-degree, $r_i = \sum_{j=1}^n G_{ij}$ be the in-degree, $D = \operatorname{diag}(d_{jj})$ where $d_{jj} = 1/c_j$ if $c_j > 0$ else $0$, and let $d \in \{0,1\}^n$ mark dangling nodes ($d_j = 1 \iff c_j = 0$). The column-stochastic **Google Markov transition matrix** $A$ is:
+Columns represent source pages ($j$) and rows represent destination pages ($i$). Let $c_j = \sum_{i=1}^n G_{ij}$ be the out-degree, $r_i = \sum_{j=1}^n G_{ij}$ be the in-degree, and let $D$ be diagonal with $D_{jj}=1/c_j$ for $c_j>0$ and $D_{jj}=0$ otherwise. Let $d \in \lbrace 0,1\rbrace^n$ mark dangling nodes ($d_j = 1 \iff c_j = 0$). The column-stochastic **Google Markov transition matrix** $A$ is:
 
-$$
+```math
 A_{ij} = \begin{cases}
-\dfrac{p G_{ij}}{c_j} + \dfrac{1-p}{n}, & c_j > 0, \\[8pt]
+\dfrac{p G_{ij}}{c_j} + \dfrac{1-p}{n}, & c_j > 0, \\
 \dfrac{1}{n}, & c_j = 0,
 \end{cases}
 \qquad \Longleftrightarrow \qquad
 A = p G D + \mathbf{1} z^T.
-$$
+```
 
 Because $A$ is strictly positive ($A_{ij} \ge (1-p)/n > 0$) and column-stochastic ($\sum_i A_{ij} = 1$), the **Perron–Frobenius Theorem** guarantees that $\lambda_1 = 1$ is a unique simple dominant eigenvalue ($1 = \lambda_1 > |\lambda_2| \ge \dots \ge |\lambda_n|$) with a unique strictly positive stationary probability vector $x > 0$ satisfying:
 
