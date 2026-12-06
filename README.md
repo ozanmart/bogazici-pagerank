@@ -4,7 +4,7 @@
 [![Tests](https://img.shields.io/badge/tests-12%20passed-brightgreen.svg)](tests/)
 [![Dataset](https://img.shields.io/badge/real%20web%20graph-5%2C000%20pages%20%7C%20198%20domains-0A66C2.svg)](data/processed/bogazici5000/)
 
-A complete, reproducible Python research project replicating and extending **Chapter 7 (*Google PageRank* / `harvard500`) of Cleve Moler's *Experiments with MATLAB*** on the live public web network of **Boğaziçi University** (`bogazici.edu.tr`, `boun.edu.tr`, and their subdomains).
+This project uses PageRank to study how pages across Boğaziçi University’s public websites link to one another. The dataset contains 5,000 pages from 198 domains and subdomains under `bogazici.edu.tr` and `boun.edu.tr`.
 
 > **Read the full research paper:** [`reports/bogazici_pagerank_report.md`](reports/bogazici_pagerank_report.md)
 
@@ -14,18 +14,17 @@ A complete, reproducible Python research project replicating and extending **Cha
 
 1. [What Is PageRank?](#what-is-pagerank)
 2. [How We Collected the Data & Obtained These Results](#how-we-collected-the-data--obtained-these-results)
-3. [Validation Against Cleve Moler's 6-Page Tiny Web](#validation-against-cleve-molers-6-page-tiny-web)
-4. [Empirical Results & Visualizations](#empirical-results--visualizations)
-   - [Harvard500 Replication on Boğaziçi](#1-harvard500-replication-connectivity-spy-plot--top-pages)
+3. [Empirical Results & Visualizations](#empirical-results--visualizations)
+   - [Boğaziçi Web Graph and Top Pages](#1-boğaziçi-web-graph-and-top-pages)
    - [PageRank vs. Incoming Links](#2-pagerank-vs-incoming-links-experiment-a)
    - [Damping Factor Sensitivity & Real-World Spider Traps](#3-damping-factor-sensitivity--real-world-spider-traps-experiments-b--c)
    - [Computational Scalability](#4-computational-scalability-experiment-d)
    - [Organizational Structure & Community Detection](#5-organizational-structure--community-detection-experiment-e)
    - [Offline Link Manipulation Simulations](#6-offline-link-manipulation-simulations-experiment-f)
    - [Template Navigation Bias](#7-template-navigation-bias-full-vs-content-only-graph)
-5. [Repository Structure](#repository-structure)
-6. [Installation & Reproducing All Results Offline](#installation--reproducing-all-results-offline)
-7. [Methodological Limitations](#methodological-limitations)
+4. [Repository Structure](#repository-structure)
+5. [Installation & Reproducing All Results Offline](#installation--reproducing-all-results-offline)
+6. [Methodological Limitations](#methodological-limitations)
 
 ---
 
@@ -44,7 +43,7 @@ A page's **PageRank** is the long-run fraction of time this random surfer spends
 
 ### Linear Algebra & Markov Chain Formulation
 
-Following Cleve Moler's exact notation, let $G \in \{0, 1\}^{n \times n}$ be the sparse **connectivity matrix** of $n$ web pages:
+Let $G \in \{0, 1\}^{n \times n}$ be the sparse **connectivity matrix** of $n$ web pages:
 
 $$
 G_{ij} = \begin{cases}
@@ -72,7 +71,7 @@ $$
 
 Crucially, because $A$ is dense ($O(n^2)$ entries), practical numerical methods never form $A$ explicitly:
 - **Sparse Power Iteration**: $x^{(k+1)} = p G D x^{(k)} + \dfrac{(1-p) + p\, d^T x^{(k)}}{n}\,\mathbf{1}$, costing $O(E + n)$ per step.
-- **Moler's Sparse Linear System**: Since $\|p G D\|_1 \le p < 1$, $(I - p G D)$ is a nonsingular M-matrix; solving $(I - p G D) y = \mathbf{1}$ via sparse LU and normalizing $x = y / \sum_i y_i$ recovers the exact stationary distribution without forming $A$.
+- **Sparse Linear System**: Since $\|p G D\|_1 \le p < 1$, $(I - p G D)$ is a nonsingular M-matrix; solving $(I - p G D) y = \mathbf{1}$ via sparse LU and normalizing $x = y / \sum_i y_i$ recovers the exact stationary distribution without forming $A$.
 
 ---
 
@@ -97,25 +96,17 @@ Crucially, because $A$ is dense ($O(n^2)$ entries), practical numerical methods 
 3. **Five Independent Numerical Implementations (`src/numerical_methods.py`)**:
    - **Method 1**: Conventional Dense Power Iteration ($n \le 1,500$)
    - **Method 2**: Sparse Power Iteration (main scalable solver)
-   - **Method 3**: Moler's Sparse Linear System $(I - pGD)y = \mathbf{1}$ via SciPy SuperLU `spsolve`
+   - **Method 3**: Sparse Linear System $(I - pGD)y = \mathbf{1}$ via SciPy SuperLU `spsolve`
    - **Method 4**: Eigenvalue Solver (dense `scipy.linalg.eig` for small graphs; matrix-free ARPACK `LinearOperator` + `eigs` for large graphs, extracting both $\lambda_1 = 1$ and $|\lambda_2|$)
    - **Method 5**: Independent `networkx.pagerank` reference validation
 
 ---
 
-## Validation Against Cleve Moler's 6-Page Tiny Web
-
-Before analyzing Boğaziçi data, all five methods were verified against Cleve Moler's 6-page example (Chapter 7, Figures 7.1 & 7.2), matching published 4-decimal scores with **0.0000 discrepancy** (`alpha=0.3210`, `sigma=0.2007`, `beta=0.1705`, `delta=0.1368`, `gamma=0.1066`, `rho=0.0643` [dangling]) and cross-method agreement $\|x - x_{\text{ref}}\|_1 \le 3.61 \times 10^{-13}$.
-
-![Moler Tiny Web Validation](results/figures/00_tiny_web_validation.png)
-
----
-
 ## Empirical Results & Visualizations
 
-### 1. Harvard500 Replication: Connectivity Spy Plot & Top Pages
+### 1. Boğaziçi Web Graph and Top Pages
 
-Like Moler's `harvard500`, `bogazici500` exhibits dense near-diagonal organizational blocks (e.g. main portal core `63.1%` internal density, `mezun.bogazici.edu.tr` alumni cluster `25.5%`, student portal cluster `32.1%`). However, unlike 2003 Harvard's sparse `1.05%` matrix, Boğaziçi's modern shared CMS templates create dense global horizontal/vertical bands (`12.69%` density in `bogazici500`), while the measured homepage shares are Harvard's **8.43%** to **4.23%** (`bogazici500`) and **1.79%** (`bogazici5000`).
+In the 500-page sample, 12.69% of the connectivity matrix entries represent hyperlinks. The blocks near the diagonal show groups of pages that link frequently to one another, including the main portal and the alumni site. The Turkish homepage ranks first in all four samples, with 4.23% of total PageRank in the 500-page graph and 1.79% in the 5,000-page graph.
 
 <p align="center">
   <img src="results/figures/01_connectivity_spy_bogazici500.png" width="48%" alt="Connectivity Matrix Spy Plot (bogazici500)" />
@@ -200,13 +191,13 @@ bogazici-pagerank/
 │   ├── crawler.py            # Async robots-aware BFS crawler
 │   ├── graph_builder.py      # Nested datasets & dual sparse connectivity matrices
 │   ├── numerical_methods.py  # 5 PageRank solvers & stochastic checks
-│   ├── pagerank.py           # Moler 6-page validation & dataset ranking export
+│   ├── pagerank.py           # PageRank validation and ranking export
 │   ├── graph_analysis.py     # Diagonal blocks, SCC/WCC, Louvain, template-bias analysis
-│   ├── experiments.py        # Harvard500 replication + Experiments A–G
+│   ├── experiments.py        # Web graph analysis and Experiments A–G
 │   ├── visualization.py      # 18 publication-quality PNG (300 DPI) + SVG figures
 │   └── main.py               # Modular CLI entry point
 ├── tests/
-│   ├── test_pagerank.py      # Mathematical & Moler 6-page Tiny Web unit tests
+│   ├── test_pagerank.py      # PageRank solver unit tests
 │   └── test_pipeline.py      # End-to-end storage, builder & analysis tests
 ├── data/
 │   ├── raw/crawl_events.jsonl
@@ -230,11 +221,8 @@ git clone https://github.com/ozanmart/bogazici-pagerank.git
 cd bogazici-pagerank
 pip install -e ".[dev]"
 
-# Run all 12 automated unit & integration tests (including Moler 6-page Tiny Web)
+# Run all 12 automated unit & integration tests
 pytest -v
-
-# Re-run Moler's 6-page validation
-python3 -m src.main validate-tiny
 
 # Re-run all numerical PageRank solvers, Experiments A–G, and regenerate all 18 figures offline
 python3 -m src.main experiment --name all
