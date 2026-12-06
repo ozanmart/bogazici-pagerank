@@ -1,0 +1,27 @@
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large raw SQLite crawl cache (>100 MB GitHub file size limit; processed datasets & sparse matrices are tracked)
+data/raw/crawl_cache.sqlite
+data/raw/crawl_cache.sqlite-wal
+data/raw/crawl_cache.sqlite-shm
+
+# Redundant 36 MB CSV edge dump (identical 283,318 edges are stored in data/processed/bogazici5000/edges.parquet)
+data/processed/bogazici5000/edges.csv

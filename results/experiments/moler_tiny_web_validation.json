@@ -1,0 +1,183 @@
+{
+  "name": "Moler Chapter 7 Figure 7.1 (6-page Tiny Web)",
+  "column_stochastic_check": {
+    "n": 6,
+    "p": 0.85,
+    "max_col_sum_deviation": 0.0,
+    "min_col_sum": 1.0,
+    "max_col_sum": 1.0,
+    "is_column_stochastic": true,
+    "strictly_positive": true,
+    "dense_max_col_sum_deviation": 1.1102230246251565e-16,
+    "dense_min_entry": 0.025000000000000005,
+    "dense_max_entry": 0.875
+  },
+  "max_abs_diff_vs_pdf_4dp": 0.0,
+  "matches_pdf_to_4dp": true,
+  "method_comparisons": [
+    {
+      "method": "dense_power_iteration",
+      "reference_method": "sparse_linear_system",
+      "iterations": 49,
+      "converged": true,
+      "runtime_seconds": 0.0004148330190218985,
+      "peak_memory_bytes": 0,
+      "min_score": 0.0643118000574241,
+      "max_score": 0.32101694089528165,
+      "sum_score": 1.0,
+      "all_nonnegative": true,
+      "residual_l1": 5.729722252212355e-13,
+      "diff_l1_vs_ref": 3.610445276081009e-13,
+      "diff_linf_vs_ref": 9.930944955272025e-14,
+      "extra": {
+        "dense_matrix_bytes": 288
+      }
+    },
+    {
+      "method": "sparse_power_iteration",
+      "reference_method": "sparse_linear_system",
+      "iterations": 49,
+      "converged": true,
+      "runtime_seconds": 0.0007935829926282167,
+      "peak_memory_bytes": 0,
+      "min_score": 0.0643118000574241,
+      "max_score": 0.32101694089528165,
+      "sum_score": 1.0,
+      "all_nonnegative": true,
+      "residual_l1": 5.729999807968511e-13,
+      "diff_l1_vs_ref": 3.6107228318371654e-13,
+      "diff_linf_vs_ref": 9.930944955272025e-14,
+      "extra": {
+        "sparse_matrix_bytes": 136
+      }
+    },
+    {
+      "method": "sparse_linear_system",
+      "reference_method": "sparse_linear_system",
+      "iterations": 1,
+      "converged": true,
+      "runtime_seconds": 0.0003476250567473471,
+      "peak_memory_bytes": 0,
+      "min_score": 0.06431180005744491,
+      "max_score": 0.32101694089518235,
+      "sum_score": 0.9999999999999999,
+      "all_nonnegative": true,
+      "residual_l1": 1.1102230246251565e-16,
+      "diff_l1_vs_ref": 0.0,
+      "diff_linf_vs_ref": 0.0,
+      "extra": {
+        "system_matrix_bytes": 208,
+        "system_nnz": 15
+      }
+    },
+    {
+      "method": "eigenvalue_solver",
+      "reference_method": "sparse_linear_system",
+      "iterations": 1,
+      "converged": true,
+      "runtime_seconds": 0.00043537496821954846,
+      "peak_memory_bytes": 0,
+      "min_score": 0.06431180005744486,
+      "max_score": 0.32101694089518235,
+      "sum_score": 1.0,
+      "all_nonnegative": true,
+      "residual_l1": 3.191891195797325e-16,
+      "diff_l1_vs_ref": 2.3592239273284576e-16,
+      "diff_linf_vs_ref": 9.71445146547012e-17,
+      "extra": {
+        "submethod": "dense_eig",
+        "lambda_1_real": 1.0000000000000004,
+        "lambda_1_imag": 0.0,
+        "subdominant_eigenvalue_abs": 0.5867285845744564
+      }
+    },
+    {
+      "method": "networkx_reference",
+      "reference_method": "sparse_linear_system",
+      "iterations": -1,
+      "converged": true,
+      "runtime_seconds": 0.0017505420255474746,
+      "peak_memory_bytes": 0,
+      "min_score": 0.06431180005742408,
+      "max_score": 0.3210169408952817,
+      "sum_score": 1.0,
+      "all_nonnegative": true,
+      "residual_l1": 5.731803920383527e-13,
+      "diff_l1_vs_ref": 3.6119718327398687e-13,
+      "diff_linf_vs_ref": 9.936496070395151e-14,
+      "extra": {}
+    }
+  ],
+  "scores_discovery_order": [
+    0.32101694089518235,
+    0.17054303822192382,
+    0.106591629585789,
+    0.13679259130176252,
+    0.06431180005744491,
+    0.20074399993789738
+  ],
+  "urls": [
+    "http://www.alpha.com",
+    "http://www.beta.com",
+    "http://www.gamma.com",
+    "http://www.delta.com",
+    "http://www.rho.com",
+    "http://www.sigma.com"
+  ],
+  "ranked_table": [
+    {
+      "rank": 1,
+      "page_id_1based": 1,
+      "url": "http://www.alpha.com",
+      "pagerank": 0.32101694089518235,
+      "pdf_expected": 0.321,
+      "in_degree": 2,
+      "out_degree": 2
+    },
+    {
+      "rank": 2,
+      "page_id_1based": 6,
+      "url": "http://www.sigma.com",
+      "pagerank": 0.20074399993789738,
+      "pdf_expected": 0.2007,
+      "in_degree": 2,
+      "out_degree": 1
+    },
+    {
+      "rank": 3,
+      "page_id_1based": 2,
+      "url": "http://www.beta.com",
+      "pagerank": 0.17054303822192382,
+      "pdf_expected": 0.1705,
+      "in_degree": 1,
+      "out_degree": 2
+    },
+    {
+      "rank": 4,
+      "page_id_1based": 4,
+      "url": "http://www.delta.com",
+      "pagerank": 0.13679259130176252,
+      "pdf_expected": 0.1368,
+      "in_degree": 2,
+      "out_degree": 1
+    },
+    {
+      "rank": 5,
+      "page_id_1based": 3,
+      "url": "http://www.gamma.com",
+      "pagerank": 0.106591629585789,
+      "pdf_expected": 0.1066,
+      "in_degree": 1,
+      "out_degree": 3
+    },
+    {
+      "rank": 6,
+      "page_id_1based": 5,
+      "url": "http://www.rho.com",
+      "pagerank": 0.06431180005744491,
+      "pdf_expected": 0.0643,
+      "in_degree": 1,
+      "out_degree": 0
+    }
+  ]
+}

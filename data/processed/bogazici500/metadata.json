@@ -1,0 +1,22 @@
+{
+  "dataset_name": "bogazici500",
+  "num_pages": 500,
+  "num_edges": 31725,
+  "matrix_shape": [
+    500,
+    500
+  ],
+  "density": 0.1269,
+  "num_dangling_nodes": 15,
+  "dangling_fraction": 0.03,
+  "avg_out_degree": 63.45,
+  "avg_in_degree": 63.45,
+  "max_in_degree": 445,
+  "max_out_degree": 195,
+  "unique_domains": 94,
+  "unique_org_units": 100,
+  "content_only_edges": 2029,
+  "content_only_dangling_nodes": 38,
+  "nav_only_edges": 29696,
+  "nested_from_total_crawled": 5000
+}

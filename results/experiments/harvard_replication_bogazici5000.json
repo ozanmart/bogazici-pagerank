@@ -1,0 +1,512 @@
+{
+  "dataset_name": "bogazici5000",
+  "matrix_dimensions": [
+    5000,
+    5000
+  ],
+  "nnz": 283318,
+  "density": 0.01133272,
+  "num_directed_hyperlinks": 283318,
+  "num_dangling_nodes": 40,
+  "dangling_pct": 0.8,
+  "seed_page_url": "https://bogazici.edu.tr/tr",
+  "seed_page_rank": 1,
+  "seed_page_pr": 0.01788821662228628,
+  "seed_page_pr_pct": 1.788821662228628,
+  "top_page_url": "https://bogazici.edu.tr/tr",
+  "top_page_pr_pct": 1.788821662228628,
+  "top10_cumulative_pr_pct": 9.383120571714592,
+  "top30_cumulative_pr_pct": 13.77582960673934,
+  "diagonal_blocks": [
+    {
+      "start_id": 0,
+      "end_id": 134,
+      "size": 135,
+      "internal_edges": 10182,
+      "internal_density": 0.5628524046434494,
+      "density_ratio_vs_global": 49.666135282919676,
+      "dominant_domain": "bogazici.edu.tr",
+      "dominant_domain_share": 0.5333333333333333,
+      "dominant_org_unit": "Boğaziçi Main Portal (General)",
+      "sample_urls": [
+        "https://bogazici.edu.tr/tr",
+        "https://adaylar.bogazici.edu.tr/",
+        "https://ogrenciler.bogazici.edu.tr/tr"
+      ]
+    },
+    {
+      "start_id": 580,
+      "end_id": 709,
+      "size": 130,
+      "internal_edges": 6163,
+      "internal_density": 0.3675014907573047,
+      "density_ratio_vs_global": 32.428357072027254,
+      "dominant_domain": "bogazici.edu.tr",
+      "dominant_domain_share": 0.5923076923076923,
+      "dominant_org_unit": "Boğaziçi Main Portal (General)",
+      "sample_urls": [
+        "https://arastirma.bogazici.edu.tr/arastirma-laboratuvarlari/fen-edebiyat-fakultesi-arastirma-laboratuvarlari",
+        "https://projectoffice.bogazici.edu.tr/tr/contact",
+        "https://bogazicindebilim.bogazici.edu.tr/content/gelistirilen-yapay-zeka-otonom-araclari-yayginlastiracak"
+      ]
+    },
+    {
+      "start_id": 410,
+      "end_id": 529,
+      "size": 120,
+      "internal_edges": 1725,
+      "internal_density": 0.1207983193277311,
+      "density_ratio_vs_global": 10.659252088442237,
+      "dominant_domain": "bogazici.edu.tr",
+      "dominant_domain_share": 0.475,
+      "dominant_org_unit": "Boğaziçi Main Portal (General)",
+      "sample_urls": [
+        "https://mezun.bogazici.edu.tr/tr/project/avsar-gurdal-makine-muhendisligi-09-mastercar/1483",
+        "https://mezun.bogazici.edu.tr/tr/project/esra-ates-isletme-07-nestle-turkiye-kahvalti/1481",
+        "https://mezun.bogazici.edu.tr/tr/project/nilufer-adorani-kaybetmenin-derin-uzuntusu-ic/118"
+      ]
+    },
+    {
+      "start_id": 270,
+      "end_id": 349,
+      "size": 80,
+      "internal_edges": 673,
+      "internal_density": 0.1064873417721519,
+      "density_ratio_vs_global": 9.396450434860466,
+      "dominant_domain": "mezun.bogazici.edu.tr",
+      "dominant_domain_share": 0.25,
+      "dominant_org_unit": "Alumni Office",
+      "sample_urls": [
+        "https://icdenetim.bogazici.edu.tr/tr/pages/hakkimizda/4225",
+        "https://icdenetim.bogazici.edu.tr/tr/pages/kadromuz/4229",
+        "https://sbe.bogazici.edu.tr/en"
+      ]
+    },
+    {
+      "start_id": 535,
+      "end_id": 564,
+      "size": 30,
+      "internal_edges": 138,
+      "internal_density": 0.15862068965517243,
+      "density_ratio_vs_global": 13.996700673375186,
+      "dominant_domain": "personel.bogazici.edu.tr",
+      "dominant_domain_share": 0.5333333333333333,
+      "dominant_org_unit": "Human Resources (Personel Dairesi)",
+      "sample_urls": [
+        "https://advising.bogazici.edu.tr/tr/pages/sss-lisansustu/3400",
+        "https://advising.bogazici.edu.tr/tr/pages/obikas-kayit-kilavuzu/3401",
+        "https://advising.bogazici.edu.tr/tr/pages/akademik-dilekce/3405"
+      ]
+    },
+    {
+      "start_id": 4480,
+      "end_id": 4509,
+      "size": 30,
+      "internal_edges": 108,
+      "internal_density": 0.12413793103448276,
+      "density_ratio_vs_global": 10.953939657424058,
+      "dominant_domain": "bogazici.edu.tr",
+      "dominant_domain_share": 0.5666666666666667,
+      "dominant_org_unit": "Announcements & News (Portal)",
+      "sample_urls": [
+        "https://yadyok.bogazici.edu.tr/tr/personel/azam-samadi-rahim/6053",
+        "https://personel.bogazici.edu.tr/tr/news/egitim/8/kapsayici-ve-erisilebilir-iletisim-egitimi/3619",
+        "https://fezagursey.bogazici.edu.tr/tr/pages/idari-koordinator/6217"
+      ]
+    },
+    {
+      "start_id": 360,
+      "end_id": 379,
+      "size": 20,
+      "internal_edges": 78,
+      "internal_density": 0.20526315789473684,
+      "density_ratio_vs_global": 18.112435310740658,
+      "dominant_domain": "mezun.bogazici.edu.tr",
+      "dominant_domain_share": 1.0,
+      "dominant_org_unit": "Alumni Office",
+      "sample_urls": [
+        "https://mezun.bogazici.edu.tr/tr/news/mezun/3/ikinci-ogretim-yuksek-lisans-mezunlarimiz-dip/2999",
+        "https://mezun.bogazici.edu.tr/tr/news/mezun/3/bogazici-universitesi-avrupada-165inci-siraya/2846",
+        "https://mezun.bogazici.edu.tr/tr/news/mezun/3/bogazici-universitesi-yeni-mezunlarini-torenl/2845"
+      ]
+    },
+    {
+      "start_id": 4530,
+      "end_id": 4554,
+      "size": 25,
+      "internal_edges": 74,
+      "internal_density": 0.12333333333333334,
+      "density_ratio_vs_global": 10.882941900385198,
+      "dominant_domain": "bogazici.edu.tr",
+      "dominant_domain_share": 0.64,
+      "dominant_org_unit": "Boğaziçi Main Portal (General)",
+      "sample_urls": [
+        "https://bogazici.edu.tr/tr/pages/institute-of-environmental-sciences/5680",
+        "https://bogazicindebilim.bogazici.edu.tr/blog/uluslararasi-bulus-fuari",
+        "https://bogazici.edu.tr/tr/pages/institute-of-data-science-and-artificial-inte/5679"
+      ]
+    }
+  ],
+  "top30": [
+    {
+      "rank": 1,
+      "page_id": 0,
+      "pagerank": 0.01788821662228628,
+      "pagerank_pct": 1.788821662228628,
+      "in_degree": 3850,
+      "out_degree": 152,
+      "title": "T.C. Boğaziçi Üniversitesi",
+      "url": "https://bogazici.edu.tr/tr",
+      "org_unit": "Boğaziçi University Homepage",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 2,
+      "page_id": 94,
+      "pagerank": 0.014322519648333396,
+      "pagerank_pct": 1.4322519648333396,
+      "in_degree": 3923,
+      "out_degree": 0,
+      "title": "Boğaziçi Üniversitesi 360 sanal tur",
+      "url": "https://sanaltur.bogazici.edu.tr/",
+      "org_unit": "Virtual Campus Tour (Sanal Tur)",
+      "org_category": "News, Media & Campus Life"
+    },
+    {
+      "rank": 3,
+      "page_id": 4,
+      "pagerank": 0.013995680237135525,
+      "pagerank_pct": 1.3995680237135524,
+      "in_degree": 3936,
+      "out_degree": 0,
+      "title": "(Untitled)",
+      "url": "https://cbs.bogazici.edu.tr/rehber",
+      "org_unit": "Campus GIS / Directory (CBS)",
+      "org_category": "Library & Information Services"
+    },
+    {
+      "rank": 4,
+      "page_id": 40,
+      "pagerank": 0.01258303521368612,
+      "pagerank_pct": 1.258303521368612,
+      "in_degree": 3503,
+      "out_degree": 189,
+      "title": "Kişisel Verilerin Korunması",
+      "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 5,
+      "page_id": 5,
+      "pagerank": 0.009910812130497172,
+      "pagerank_pct": 0.9910812130497172,
+      "in_degree": 2904,
+      "out_degree": 179,
+      "title": "Ulaşım / Park",
+      "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 6,
+      "page_id": 741,
+      "pagerank": 0.006928916108578682,
+      "pagerank_pct": 0.6928916108578682,
+      "in_degree": 116,
+      "out_degree": 27,
+      "title": "Akademik Veri Yönetim Sistemi | AVESİS",
+      "url": "https://avesis.bogazici.edu.tr/",
+      "org_unit": "Academic Data System (AVESİS)",
+      "org_category": "Research Center / Lab"
+    },
+    {
+      "rank": 7,
+      "page_id": 107,
+      "pagerank": 0.005954720438364918,
+      "pagerank_pct": 0.5954720438364919,
+      "in_degree": 921,
+      "out_degree": 67,
+      "title": "Bilgi İşlem Daire Başkanlığı",
+      "url": "https://bilgiislem.bogazici.edu.tr/tr",
+      "org_unit": "Information Technology (Bilgi İşlem / CC)",
+      "org_category": "Library & Information Services"
+    },
+    {
+      "rank": 8,
+      "page_id": 114,
+      "pagerank": 0.004494994815216555,
+      "pagerank_pct": 0.44949948152165553,
+      "in_degree": 1034,
+      "out_degree": 59,
+      "title": "Boğaziçi Üniversitesi Yaşamboyu Eğitim Merkezi",
+      "url": "https://buyem.bogazici.edu.tr/",
+      "org_unit": "Lifelong Learning Center (BÜYEM)",
+      "org_category": "Research Center / Lab"
+    },
+    {
+      "rank": 9,
+      "page_id": 9,
+      "pagerank": 0.004171574442252128,
+      "pagerank_pct": 0.41715744422521284,
+      "in_degree": 1398,
+      "out_degree": 141,
+      "title": "Boğaziçi University",
+      "url": "https://bogazici.edu.tr/en",
+      "org_unit": "Boğaziçi University Homepage",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 10,
+      "page_id": 340,
+      "pagerank": 0.003580736060795153,
+      "pagerank_pct": 0.35807360607951527,
+      "in_degree": 998,
+      "out_degree": 142,
+      "title": "Transportation / Park",
+      "url": "https://bogazici.edu.tr/en/pages/transportation-park/735",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 11,
+      "page_id": 721,
+      "pagerank": 0.003579693056546986,
+      "pagerank_pct": 0.3579693056546986,
+      "in_degree": 999,
+      "out_degree": 141,
+      "title": "Protection of Personal Data",
+      "url": "https://bogazici.edu.tr/en/pages/protection-of-personal-data/571",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 12,
+      "page_id": 70,
+      "pagerank": 0.0034029748881234446,
+      "pagerank_pct": 0.34029748881234445,
+      "in_degree": 1245,
+      "out_degree": 105,
+      "title": "Boğaziçi Üniversitesi Araştırma — Araştırma, bilgi üretimi ve inovasyon",
+      "url": "https://arastirma.bogazici.edu.tr/",
+      "org_unit": "Office of Research (Araştırma)",
+      "org_category": "Research Center / Lab"
+    },
+    {
+      "rank": 13,
+      "page_id": 77,
+      "pagerank": 0.0033861465720356042,
+      "pagerank_pct": 0.33861465720356043,
+      "in_degree": 776,
+      "out_degree": 23,
+      "title": "Teknoloji Transfer Ofisi",
+      "url": "https://tto.bogazici.edu.tr/tr",
+      "org_unit": "Technology Transfer Office (TTO)",
+      "org_category": "Research Center / Lab"
+    },
+    {
+      "rank": 14,
+      "page_id": 111,
+      "pagerank": 0.0026582573190865504,
+      "pagerank_pct": 0.26582573190865505,
+      "in_degree": 943,
+      "out_degree": 74,
+      "title": "Sağlık, Kültür ve Spor Daire Başkanlığı",
+      "url": "https://sks.bogazici.edu.tr/tr",
+      "org_unit": "Health, Culture & Sports Dept. (SKS)",
+      "org_category": "Administrative Unit"
+    },
+    {
+      "rank": 15,
+      "page_id": 782,
+      "pagerank": 0.002419472465272197,
+      "pagerank_pct": 0.2419472465272197,
+      "in_degree": 54,
+      "out_degree": 30,
+      "title": "Boğaziçi University International Agreements",
+      "url": "https://ia.bogazici.edu.tr/index.php",
+      "org_unit": "International Affairs",
+      "org_category": "Student & Academic Services"
+    },
+    {
+      "rank": 16,
+      "page_id": 63,
+      "pagerank": 0.0023950171416532162,
+      "pagerank_pct": 0.23950171416532162,
+      "in_degree": 1049,
+      "out_degree": 101,
+      "title": "Yabancı Diller Yüksekokulu",
+      "url": "https://yadyok.bogazici.edu.tr/tr",
+      "org_unit": "School of Foreign Languages (YADYOK)",
+      "org_category": "Faculty / Institute / School"
+    },
+    {
+      "rank": 17,
+      "page_id": 6,
+      "pagerank": 0.0023167959037981153,
+      "pagerank_pct": 0.23167959037981153,
+      "in_degree": 859,
+      "out_degree": 6,
+      "title": "BURehber | Boğaziçi Üniversitesi Rehber",
+      "url": "https://burehber.bogazici.edu.tr/",
+      "org_unit": "University Directory (BÜRehber)",
+      "org_category": "Library & Information Services"
+    },
+    {
+      "rank": 18,
+      "page_id": 18,
+      "pagerank": 0.0021352776862287324,
+      "pagerank_pct": 0.21352776862287323,
+      "in_degree": 894,
+      "out_degree": 189,
+      "title": "Sayılarla Boğaziçi Üniversitesi",
+      "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "org_category": "Central University"
+    },
+    {
+      "rank": 19,
+      "page_id": 74,
+      "pagerank": 0.0021112398995726304,
+      "pagerank_pct": 0.21112398995726303,
+      "in_degree": 737,
+      "out_degree": 78,
+      "title": "Araştırma Projeleri Veritabanı | Boğaziçi Üniversitesi Araştırma",
+      "url": "https://arastirma.bogazici.edu.tr/projeler",
+      "org_unit": "Office of Research (Araştırma)",
+      "org_category": "Research Center / Lab"
+    },
+    {
+      "rank": 20,
+      "page_id": 66,
+      "pagerank": 0.0020581192349127322,
+      "pagerank_pct": 0.20581192349127322,
+      "in_degree": 891,
+      "out_degree": 58,
+      "title": "Akademik Takvim",
+      "url": "https://akademiktakvim.bogazici.edu.tr/tr/events/akademik",
+      "org_unit": "Academic Calendar",
+      "org_category": "Student & Academic Services"
+    },
+    {
+      "rank": 21,
+      "page_id": 783,
+      "pagerank": 0.0020519787093763874,
+      "pagerank_pct": 0.20519787093763875,
+      "in_degree": 54,
+      "out_degree": 4,
+      "title": "About",
+      "url": "https://ia.bogazici.edu.tr/about.php",
+      "org_unit": "International Affairs",
+      "org_category": "Student & Academic Services"
+    },
+    {
+      "rank": 22,
+      "page_id": 24,
+      "pagerank": 0.0018458891907293664,
+      "pagerank_pct": 0.18458891907293665,
+      "in_degree": 654,
+      "out_degree": 17,
+      "title": "Bilgi Edinme Birimi",
+      "url": "https://bilgiedinme.bogazici.edu.tr/tr",
+      "org_unit": "Right to Information Office (Bilgi Edinme)",
+      "org_category": "Administrative Unit"
+    },
+    {
+      "rank": 23,
+      "page_id": 82,
+      "pagerank": 0.0017936282834132963,
+      "pagerank_pct": 0.17936282834132963,
+      "in_degree": 813,
+      "out_degree": 61,
+      "title": "Office of International Relations",
+      "url": "https://intl.bogazici.edu.tr/en",
+      "org_unit": "Office of International Relations",
+      "org_category": "Student & Academic Services"
+    },
+    {
+      "rank": 24,
+      "page_id": 3,
+      "pagerank": 0.0017333356771934796,
+      "pagerank_pct": 0.17333356771934796,
+      "in_degree": 771,
+      "out_degree": 86,
+      "title": "Mezunlar Ofisi",
+      "url": "https://mezun.bogazici.edu.tr/tr",
+      "org_unit": "Alumni Office",
+      "org_category": "News, Media & Campus Life"
+    },
+    {
+      "rank": 25,
+      "page_id": 117,
+      "pagerank": 0.0017311851852714738,
+      "pagerank_pct": 0.17311851852714738,
+      "in_degree": 757,
+      "out_degree": 0,
+      "title": "Kurum Dışı Erişim Bilgi Sayfası",
+      "url": "https://access-limit.bogazici.edu.tr/",
+      "org_unit": "access-limit (access-limit.bogazici.edu.tr)",
+      "org_category": "Other / Unclassified"
+    },
+    {
+      "rank": 26,
+      "page_id": 71,
+      "pagerank": 0.0017261474813117733,
+      "pagerank_pct": 0.17261474813117733,
+      "in_degree": 897,
+      "out_degree": 149,
+      "title": "Boğaziçi'nde Bilim — Boğaziçi Üniversitesi'nden bilim ve araştırma haberleri",
+      "url": "https://bogazicindebilim.bogazici.edu.tr/",
+      "org_unit": "Boğaziçi Science Outreach (Boğaziçi'nde Bilim)",
+      "org_category": "Research Center / Lab"
+    },
+    {
+      "rank": 27,
+      "page_id": 124,
+      "pagerank": 0.0016800780565680016,
+      "pagerank_pct": 0.16800780565680015,
+      "in_degree": 718,
+      "out_degree": 83,
+      "title": "Boğaziçi Üniversitesi Kütüphanesi",
+      "url": "https://library.bogazici.edu.tr/tr",
+      "org_unit": "Boğaziçi University Library",
+      "org_category": "Library & Information Services"
+    },
+    {
+      "rank": 28,
+      "page_id": 122,
+      "pagerank": 0.0016600762182643139,
+      "pagerank_pct": 0.1660076218264314,
+      "in_degree": 885,
+      "out_degree": 87,
+      "title": "Haberler Boğaziçi Üniversitesi",
+      "url": "https://haberler.bogazici.edu.tr/tr",
+      "org_unit": "Boğaziçi News (Haberler)",
+      "org_category": "News, Media & Campus Life"
+    },
+    {
+      "rank": 29,
+      "page_id": 106,
+      "pagerank": 0.0016381896278146386,
+      "pagerank_pct": 0.16381896278146385,
+      "in_degree": 789,
+      "out_degree": 88,
+      "title": "Yemekhane",
+      "url": "https://yemekhane.bogazici.edu.tr/tr",
+      "org_unit": "Dining Services (Yemekhane)",
+      "org_category": "Student & Academic Services"
+    },
+    {
+      "rank": 30,
+      "page_id": 92,
+      "pagerank": 0.0016035877530745696,
+      "pagerank_pct": 0.16035877530745696,
+      "in_degree": 729,
+      "out_degree": 51,
+      "title": "Sağlık ve Rehberlik Şube Müdürlüğü",
+      "url": "https://mediko.bogazici.edu.tr/tr",
+      "org_unit": "Health Center (Mediko)",
+      "org_category": "Student & Academic Services"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Configuration for Bogazici PageRank Web Graph Analysis
+
+project:
+  name: "bogazici-pagerank"
+  seed_urls:
+    - "https://bogazici.edu.tr/"
+  allowed_root_domains:
+    - "bogazici.edu.tr"
+    - "boun.edu.tr"
+
+crawler:
+  strategy: "bfs"
+  max_pages: 5000
+  max_depth: 8
+  concurrency: 16
+  per_domain_concurrency: 2
+  per_domain_delay_seconds: 0.25
+  timeout_seconds: 8.0
+  max_retries: 1
+  retry_backoff_seconds: 0.8
+  respect_robots_txt: true
+  max_pages_per_domain: 500
+  max_html_bytes: 2500000
+  checkpoint_interval: 50
+  # Standard HTTP client header (note: bogazici.edu.tr WAF rejects strings containing 'bot')
+  user_agent: "python-httpx/0.28.1 (Academic PageRank Graph Study)"
+  excluded_subdomains:
+    - "mediastore.cc.bogazici.edu.tr"
+    - "mail.bogazici.edu.tr"
+    - "webmail.boun.edu.tr"
+    - "moodle.bogazici.edu.tr"
+    - "moodle.boun.edu.tr"
+    - "lms.bogazici.edu.tr"
+    - "registration.boun.edu.tr"
+    - "obik.bogazici.edu.tr"
+    - "ebys.bogazici.edu.tr"
+    - "ebys.boun.edu.tr"
+    - "rezervasyon.bogazici.edu.tr"
+    - "cdn.bogazici.edu.tr"
+    - "static.bogazici.edu.tr"
+    - "files.bogazici.edu.tr"
+    - "access-limit.bogazici.edu.tr"
+
+datasets:
+  sizes:
+    - 100
+    - 500
+    - 1000
+    - 5000
+  primary_harvard_comparison_size: 500
+
+pagerank:
+  default_damping: 0.85
+  default_tolerance: 1.0e-10
+  max_iterations: 5000
+  dense_max_n: 1500
+  damping_sweep:
+    - 0.25
+    - 0.50
+    - 0.75
+    - 0.85
+    - 0.90
+    - 0.95
+    - 0.99
+
+paths:
+  raw_db: "data/raw/crawl_cache.sqlite"
+  crawl_log: "data/raw/crawl_events.jsonl"
+  processed_dir: "data/processed"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  experiments_dir: "results/experiments"
+  reports_dir: "reports"

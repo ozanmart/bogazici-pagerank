@@ -1,0 +1,1179 @@
+{
+  "dataset_name": "bogazici500",
+  "num_pages": 500,
+  "pearson_r": 0.7357221081474956,
+  "pearson_p": 2.566709791185646e-86,
+  "spearman_rho": 0.8784036916284632,
+  "spearman_p": 8.467943392067549e-162,
+  "top_pagerank_equals_top_indegree": true,
+  "top_pagerank_page": {
+    "page_id": 0,
+    "url": "https://bogazici.edu.tr/tr",
+    "title": "T.C. Boğaziçi Üniversitesi",
+    "org_unit": "Boğaziçi University Homepage",
+    "pagerank": 0.04230613137128046,
+    "pagerank_pct": 4.230613137128046,
+    "in_degree": 445,
+    "out_degree": 152,
+    "pr_rank": 1,
+    "in_degree_rank": 1,
+    "rank_diff_in_minus_pr": 0,
+    "pr_per_inlink": 9.50699581377089e-05,
+    "mean_linker_pr": 0.0018601337678914327,
+    "mean_linker_out_degree": 69.06741573033707,
+    "top_linkers": [
+      {
+        "page_id": 40,
+        "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+        "pagerank": 0.0324585777582196,
+        "out_degree": 170,
+        "transferred_mass": 0.000162292888791098
+      },
+      {
+        "page_id": 5,
+        "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+        "pagerank": 0.019123766594268097,
+        "out_degree": 179,
+        "transferred_mass": 9.081118215155241e-05
+      },
+      {
+        "page_id": 114,
+        "url": "https://buyem.bogazici.edu.tr/",
+        "pagerank": 0.011990975270741576,
+        "out_degree": 4,
+        "transferred_mass": 0.0025480822450325846
+      },
+      {
+        "page_id": 70,
+        "url": "https://arastirma.bogazici.edu.tr/",
+        "pagerank": 0.011904601636173573,
+        "out_degree": 9,
+        "transferred_mass": 0.0011243234878608374
+      },
+      {
+        "page_id": 107,
+        "url": "https://bilgiislem.bogazici.edu.tr/tr",
+        "pagerank": 0.011770687641779829,
+        "out_degree": 14,
+        "transferred_mass": 0.0007146488925366324
+      }
+    ]
+  },
+  "top_indegree_page": {
+    "page_id": 0,
+    "url": "https://bogazici.edu.tr/tr",
+    "title": "T.C. Boğaziçi Üniversitesi",
+    "org_unit": "Boğaziçi University Homepage",
+    "pagerank": 0.04230613137128046,
+    "pagerank_pct": 4.230613137128046,
+    "in_degree": 445,
+    "out_degree": 152,
+    "pr_rank": 1,
+    "in_degree_rank": 1,
+    "rank_diff_in_minus_pr": 0,
+    "pr_per_inlink": 9.50699581377089e-05,
+    "mean_linker_pr": 0.0018601337678914327,
+    "mean_linker_out_degree": 69.06741573033707,
+    "top_linkers": [
+      {
+        "page_id": 40,
+        "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+        "pagerank": 0.0324585777582196,
+        "out_degree": 170,
+        "transferred_mass": 0.000162292888791098
+      },
+      {
+        "page_id": 5,
+        "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+        "pagerank": 0.019123766594268097,
+        "out_degree": 179,
+        "transferred_mass": 9.081118215155241e-05
+      },
+      {
+        "page_id": 114,
+        "url": "https://buyem.bogazici.edu.tr/",
+        "pagerank": 0.011990975270741576,
+        "out_degree": 4,
+        "transferred_mass": 0.0025480822450325846
+      },
+      {
+        "page_id": 70,
+        "url": "https://arastirma.bogazici.edu.tr/",
+        "pagerank": 0.011904601636173573,
+        "out_degree": 9,
+        "transferred_mass": 0.0011243234878608374
+      },
+      {
+        "page_id": 107,
+        "url": "https://bilgiislem.bogazici.edu.tr/tr",
+        "pagerank": 0.011770687641779829,
+        "out_degree": 14,
+        "transferred_mass": 0.0007146488925366324
+      }
+    ]
+  },
+  "high_pr_low_indegree_outliers": [
+    {
+      "page_id": 495,
+      "url": "https://arastirma.bogazici.edu.tr/arastirma-etik-kurullari",
+      "title": "Araştırma Etik Kurulları | Boğaziçi Üniversitesi Araştırma",
+      "org_unit": "Office of Research (Araştırma)",
+      "pagerank": 0.006365690643892932,
+      "pagerank_pct": 0.6365690643892932,
+      "in_degree": 12,
+      "out_degree": 8,
+      "pr_rank": 13,
+      "in_degree_rank": 333,
+      "rank_diff_in_minus_pr": 320,
+      "pr_per_inlink": 0.000530474220324411,
+      "mean_linker_pr": 0.0044747821572103785,
+      "mean_linker_out_degree": 7.916666666666667,
+      "top_linkers": [
+        {
+          "page_id": 70,
+          "url": "https://arastirma.bogazici.edu.tr/",
+          "pagerank": 0.011904601636173573,
+          "out_degree": 9,
+          "transferred_mass": 0.0011243234878608374
+        },
+        {
+          "page_id": 74,
+          "url": "https://arastirma.bogazici.edu.tr/projeler",
+          "pagerank": 0.008041334741567794,
+          "out_degree": 7,
+          "transferred_mass": 0.0009764477900475178
+        },
+        {
+          "page_id": 164,
+          "url": "https://arastirma.bogazici.edu.tr/arastirma-merkezleri",
+          "pagerank": 0.006898650738848731,
+          "out_degree": 7,
+          "transferred_mass": 0.0008376933040030602
+        },
+        {
+          "page_id": 493,
+          "url": "https://arastirma.bogazici.edu.tr/duyurular",
+          "pagerank": 0.006279530818323756,
+          "out_degree": 7,
+          "transferred_mass": 0.0007625144565107418
+        },
+        {
+          "page_id": 494,
+          "url": "https://arastirma.bogazici.edu.tr/haberler",
+          "pagerank": 0.006279530818323756,
+          "out_degree": 7,
+          "transferred_mass": 0.0007625144565107418
+        }
+      ]
+    },
+    {
+      "page_id": 494,
+      "url": "https://arastirma.bogazici.edu.tr/haberler",
+      "title": "Boğaziçi'nde Bilim — Haberler | Boğaziçi Üniversitesi Araştırma",
+      "org_unit": "Office of Research (Araştırma)",
+      "pagerank": 0.006279530818323756,
+      "pagerank_pct": 0.6279530818323756,
+      "in_degree": 12,
+      "out_degree": 7,
+      "pr_rank": 14,
+      "in_degree_rank": 333,
+      "rank_diff_in_minus_pr": 319,
+      "pr_per_inlink": 0.000523294234860313,
+      "mean_linker_pr": 0.004481962142674476,
+      "mean_linker_out_degree": 8.0,
+      "top_linkers": [
+        {
+          "page_id": 70,
+          "url": "https://arastirma.bogazici.edu.tr/",
+          "pagerank": 0.011904601636173573,
+          "out_degree": 9,
+          "transferred_mass": 0.0011243234878608374
+        },
+        {
+          "page_id": 74,
+          "url": "https://arastirma.bogazici.edu.tr/projeler",
+          "pagerank": 0.008041334741567794,
+          "out_degree": 7,
+          "transferred_mass": 0.0009764477900475178
+        },
+        {
+          "page_id": 164,
+          "url": "https://arastirma.bogazici.edu.tr/arastirma-merkezleri",
+          "pagerank": 0.006898650738848731,
+          "out_degree": 7,
+          "transferred_mass": 0.0008376933040030602
+        },
+        {
+          "page_id": 495,
+          "url": "https://arastirma.bogazici.edu.tr/arastirma-etik-kurullari",
+          "pagerank": 0.006365690643892932,
+          "out_degree": 8,
+          "transferred_mass": 0.0006763546309136241
+        },
+        {
+          "page_id": 493,
+          "url": "https://arastirma.bogazici.edu.tr/duyurular",
+          "pagerank": 0.006279530818323756,
+          "out_degree": 7,
+          "transferred_mass": 0.0007625144565107418
+        }
+      ]
+    },
+    {
+      "page_id": 493,
+      "url": "https://arastirma.bogazici.edu.tr/duyurular",
+      "title": "Duyurular ve Etkinlikler | Boğaziçi Üniversitesi Araştırma",
+      "org_unit": "Office of Research (Araştırma)",
+      "pagerank": 0.006279530818323756,
+      "pagerank_pct": 0.6279530818323756,
+      "in_degree": 12,
+      "out_degree": 7,
+      "pr_rank": 14,
+      "in_degree_rank": 333,
+      "rank_diff_in_minus_pr": 319,
+      "pr_per_inlink": 0.000523294234860313,
+      "mean_linker_pr": 0.004481962142674476,
+      "mean_linker_out_degree": 8.0,
+      "top_linkers": [
+        {
+          "page_id": 70,
+          "url": "https://arastirma.bogazici.edu.tr/",
+          "pagerank": 0.011904601636173573,
+          "out_degree": 9,
+          "transferred_mass": 0.0011243234878608374
+        },
+        {
+          "page_id": 74,
+          "url": "https://arastirma.bogazici.edu.tr/projeler",
+          "pagerank": 0.008041334741567794,
+          "out_degree": 7,
+          "transferred_mass": 0.0009764477900475178
+        },
+        {
+          "page_id": 164,
+          "url": "https://arastirma.bogazici.edu.tr/arastirma-merkezleri",
+          "pagerank": 0.006898650738848731,
+          "out_degree": 7,
+          "transferred_mass": 0.0008376933040030602
+        },
+        {
+          "page_id": 495,
+          "url": "https://arastirma.bogazici.edu.tr/arastirma-etik-kurullari",
+          "pagerank": 0.006365690643892932,
+          "out_degree": 8,
+          "transferred_mass": 0.0006763546309136241
+        },
+        {
+          "page_id": 494,
+          "url": "https://arastirma.bogazici.edu.tr/haberler",
+          "pagerank": 0.006279530818323756,
+          "out_degree": 7,
+          "transferred_mass": 0.0007625144565107418
+        }
+      ]
+    },
+    {
+      "page_id": 340,
+      "url": "https://bogazici.edu.tr/en/pages/transportation-park/735",
+      "title": "Transportation / Park",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "pagerank": 0.003585376958962157,
+      "pagerank_pct": 0.3585376958962157,
+      "in_degree": 27,
+      "out_degree": 57,
+      "pr_rank": 37,
+      "in_degree_rank": 245,
+      "rank_diff_in_minus_pr": 208,
+      "pr_per_inlink": 0.00013279173922082062,
+      "mean_linker_pr": 0.0020158655487415543,
+      "mean_linker_out_degree": 19.962962962962962,
+      "top_linkers": [
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 9,
+          "url": "https://bogazici.edu.tr/en",
+          "pagerank": 0.0053500851529861525,
+          "out_degree": 56,
+          "transferred_mass": 8.120664964353982e-05
+        },
+        {
+          "page_id": 82,
+          "url": "https://intl.bogazici.edu.tr/en",
+          "pagerank": 0.004344679844350636,
+          "out_degree": 6,
+          "transferred_mass": 0.0006154963112830067
+        },
+        {
+          "page_id": 154,
+          "url": "https://mezun.bogazici.edu.tr/en",
+          "pagerank": 0.00293210566526333,
+          "out_degree": 9,
+          "transferred_mass": 0.00027692109060820335
+        },
+        {
+          "page_id": 134,
+          "url": "https://mlu.bogazici.edu.tr/en/pages/language-certificates/8912",
+          "pagerank": 0.0026261015920528,
+          "out_degree": 8,
+          "transferred_mass": 0.00027902329415561
+        }
+      ]
+    },
+    {
+      "page_id": 164,
+      "url": "https://arastirma.bogazici.edu.tr/arastirma-merkezleri",
+      "title": "Uygulama ve Araştırma Merkezleri | Boğaziçi Üniversitesi Araştırma",
+      "org_unit": "Office of Research (Araştırma)",
+      "pagerank": 0.006898650738848731,
+      "pagerank_pct": 0.6898650738848732,
+      "in_degree": 64,
+      "out_degree": 7,
+      "pr_rank": 11,
+      "in_degree_rank": 183,
+      "rank_diff_in_minus_pr": 172,
+      "pr_per_inlink": 0.00010779141779451143,
+      "mean_linker_pr": 0.0030077198818842434,
+      "mean_linker_out_degree": 140.25,
+      "top_linkers": [
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 70,
+          "url": "https://arastirma.bogazici.edu.tr/",
+          "pagerank": 0.011904601636173573,
+          "out_degree": 9,
+          "transferred_mass": 0.0011243234878608374
+        },
+        {
+          "page_id": 74,
+          "url": "https://arastirma.bogazici.edu.tr/projeler",
+          "pagerank": 0.008041334741567794,
+          "out_degree": 7,
+          "transferred_mass": 0.0009764477900475178
+        },
+        {
+          "page_id": 495,
+          "url": "https://arastirma.bogazici.edu.tr/arastirma-etik-kurullari",
+          "pagerank": 0.006365690643892932,
+          "out_degree": 8,
+          "transferred_mass": 0.0006763546309136241
+        },
+        {
+          "page_id": 494,
+          "url": "https://arastirma.bogazici.edu.tr/haberler",
+          "pagerank": 0.006279530818323756,
+          "out_degree": 7,
+          "transferred_mass": 0.0007625144565107418
+        }
+      ]
+    },
+    {
+      "page_id": 156,
+      "url": "https://mezuniyettoreni.bogazici.edu.tr/tr/pages/eski-torenler/7510",
+      "title": "ESKİ TÖRENLER",
+      "org_unit": "MEZUNIYETTORENI Student/Campus",
+      "pagerank": 0.0030824282799668886,
+      "pagerank_pct": 0.30824282799668884,
+      "in_degree": 78,
+      "out_degree": 6,
+      "pr_rank": 60,
+      "in_degree_rank": 155,
+      "rank_diff_in_minus_pr": 95,
+      "pr_per_inlink": 3.9518311281626774e-05,
+      "mean_linker_pr": 0.001302045700919877,
+      "mean_linker_out_degree": 37.11538461538461,
+      "top_linkers": [
+        {
+          "page_id": 3,
+          "url": "https://mezun.bogazici.edu.tr/tr",
+          "pagerank": 0.005416790347389456,
+          "out_degree": 86,
+          "transferred_mass": 5.353804413117485e-05
+        },
+        {
+          "page_id": 154,
+          "url": "https://mezun.bogazici.edu.tr/en",
+          "pagerank": 0.00293210566526333,
+          "out_degree": 9,
+          "transferred_mass": 0.00027692109060820335
+        },
+        {
+          "page_id": 333,
+          "url": "https://mezun.bogazici.edu.tr/tr/project",
+          "pagerank": 0.0025609230837225945,
+          "out_degree": 45,
+          "transferred_mass": 4.837299158142679e-05
+        },
+        {
+          "page_id": 210,
+          "url": "https://mezun.bogazici.edu.tr/tr/events_all",
+          "pagerank": 0.0025587167899207342,
+          "out_degree": 43,
+          "transferred_mass": 5.057928538215405e-05
+        },
+        {
+          "page_id": 257,
+          "url": "https://mezun.bogazici.edu.tr/tr/events_all?type=72",
+          "pagerank": 0.0025536398227531017,
+          "out_degree": 39,
+          "transferred_mass": 5.565625254718298e-05
+        }
+      ]
+    },
+    {
+      "page_id": 157,
+      "url": "https://haberler.bogazici.edu.tr/tr/news/mezun/3",
+      "title": "MEZUN",
+      "org_unit": "Boğaziçi News (Haberler)",
+      "pagerank": 0.0030130083442482984,
+      "pagerank_pct": 0.30130083442482986,
+      "in_degree": 78,
+      "out_degree": 36,
+      "pr_rank": 65,
+      "in_degree_rank": 155,
+      "rank_diff_in_minus_pr": 90,
+      "pr_per_inlink": 3.862831210574742e-05,
+      "mean_linker_pr": 0.0013531349276221314,
+      "mean_linker_out_degree": 37.5,
+      "top_linkers": [
+        {
+          "page_id": 3,
+          "url": "https://mezun.bogazici.edu.tr/tr",
+          "pagerank": 0.005416790347389456,
+          "out_degree": 86,
+          "transferred_mass": 5.353804413117485e-05
+        },
+        {
+          "page_id": 122,
+          "url": "https://haberler.bogazici.edu.tr/tr",
+          "pagerank": 0.005369979309969721,
+          "out_degree": 36,
+          "transferred_mass": 0.00012679117815206288
+        },
+        {
+          "page_id": 154,
+          "url": "https://mezun.bogazici.edu.tr/en",
+          "pagerank": 0.00293210566526333,
+          "out_degree": 9,
+          "transferred_mass": 0.00027692109060820335
+        },
+        {
+          "page_id": 333,
+          "url": "https://mezun.bogazici.edu.tr/tr/project",
+          "pagerank": 0.0025609230837225945,
+          "out_degree": 45,
+          "transferred_mass": 4.837299158142679e-05
+        },
+        {
+          "page_id": 210,
+          "url": "https://mezun.bogazici.edu.tr/tr/events_all",
+          "pagerank": 0.0025587167899207342,
+          "out_degree": 43,
+          "transferred_mass": 5.057928538215405e-05
+        }
+      ]
+    },
+    {
+      "page_id": 154,
+      "url": "https://mezun.bogazici.edu.tr/en",
+      "title": "Alumni Office",
+      "org_unit": "Alumni Office",
+      "pagerank": 0.00293210566526333,
+      "pagerank_pct": 0.293210566526333,
+      "in_degree": 80,
+      "out_degree": 9,
+      "pr_rank": 69,
+      "in_degree_rank": 153,
+      "rank_diff_in_minus_pr": 84,
+      "pr_per_inlink": 3.665132081579163e-05,
+      "mean_linker_pr": 0.0013465341876444286,
+      "mean_linker_out_degree": 37.6375,
+      "top_linkers": [
+        {
+          "page_id": 3,
+          "url": "https://mezun.bogazici.edu.tr/tr",
+          "pagerank": 0.005416790347389456,
+          "out_degree": 86,
+          "transferred_mass": 5.353804413117485e-05
+        },
+        {
+          "page_id": 9,
+          "url": "https://bogazici.edu.tr/en",
+          "pagerank": 0.0053500851529861525,
+          "out_degree": 56,
+          "transferred_mass": 8.120664964353982e-05
+        },
+        {
+          "page_id": 340,
+          "url": "https://bogazici.edu.tr/en/pages/transportation-park/735",
+          "pagerank": 0.003585376958962157,
+          "out_degree": 57,
+          "transferred_mass": 5.34661476336462e-05
+        },
+        {
+          "page_id": 333,
+          "url": "https://mezun.bogazici.edu.tr/tr/project",
+          "pagerank": 0.0025609230837225945,
+          "out_degree": 45,
+          "transferred_mass": 4.837299158142679e-05
+        },
+        {
+          "page_id": 210,
+          "url": "https://mezun.bogazici.edu.tr/tr/events_all",
+          "pagerank": 0.0025587167899207342,
+          "out_degree": 43,
+          "transferred_mass": 5.057928538215405e-05
+        }
+      ]
+    },
+    {
+      "page_id": 136,
+      "url": "https://takvim.bogazici.edu.tr/tr",
+      "title": "Boğaziçi Üniversitesi - Etkinlikler",
+      "org_unit": "University Events Calendar",
+      "pagerank": 0.005016682216644347,
+      "pagerank_pct": 0.5016682216644347,
+      "in_degree": 140,
+      "out_degree": 48,
+      "pr_rank": 22,
+      "in_degree_rank": 85,
+      "rank_diff_in_minus_pr": 63,
+      "pr_per_inlink": 3.583344440460248e-05,
+      "mean_linker_pr": 0.0026941984614804806,
+      "mean_linker_out_degree": 160.54285714285714,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 114,
+          "url": "https://buyem.bogazici.edu.tr/",
+          "pagerank": 0.011990975270741576,
+          "out_degree": 4,
+          "transferred_mass": 0.0025480822450325846
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        }
+      ]
+    },
+    {
+      "page_id": 79,
+      "url": "https://projectoffice.bogazici.edu.tr/tr",
+      "title": "Proje Ofisi",
+      "org_unit": "Project Office (TTO/Projects)",
+      "pagerank": 0.0035576113735286295,
+      "pagerank_pct": 0.35576113735286297,
+      "in_degree": 136,
+      "out_degree": 9,
+      "pr_rank": 39,
+      "in_degree_rank": 94,
+      "rank_diff_in_minus_pr": 55,
+      "pr_per_inlink": 2.6158907158298745e-05,
+      "mean_linker_pr": 0.002730221337808066,
+      "mean_linker_out_degree": 164.06617647058823,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 70,
+          "url": "https://arastirma.bogazici.edu.tr/",
+          "pagerank": 0.011904601636173573,
+          "out_degree": 9,
+          "transferred_mass": 0.0011243234878608374
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        }
+      ]
+    }
+  ],
+  "high_indegree_low_pr_outliers": [
+    {
+      "page_id": 283,
+      "url": "https://bogazici.edu.tr/tr/pages/uluslararasi-egitim/166",
+      "title": "Uluslararası Eğitim",
+      "org_unit": "Student & Campus Info (Portal)",
+      "pagerank": 0.0025458930459621577,
+      "pagerank_pct": 0.25458930459621576,
+      "in_degree": 160,
+      "out_degree": 149,
+      "pr_rank": 133,
+      "in_degree_rank": 43,
+      "rank_diff_in_minus_pr": -90,
+      "pr_per_inlink": 1.5911831537263485e-05,
+      "mean_linker_pr": 0.0023636072872209443,
+      "mean_linker_out_degree": 150.175,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 59,
+          "url": "https://bogazici.edu.tr/tr/pages/lisansustu-programlari/302",
+          "pagerank": 0.0038377276162413947,
+          "out_degree": 150,
+          "transferred_mass": 2.174712315870124e-05
+        }
+      ]
+    },
+    {
+      "page_id": 91,
+      "url": "https://bogazici.edu.tr/tr/services/kantin-kafeterya/2",
+      "title": "KANTİN / KAFETERYA",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "pagerank": 0.0025481795763310873,
+      "pagerank_pct": 0.2548179576331087,
+      "in_degree": 160,
+      "out_degree": 177,
+      "pr_rank": 114,
+      "in_degree_rank": 43,
+      "rank_diff_in_minus_pr": -71,
+      "pr_per_inlink": 1.5926122352069295e-05,
+      "mean_linker_pr": 0.0023635929964061385,
+      "mean_linker_out_degree": 150.0,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 59,
+          "url": "https://bogazici.edu.tr/tr/pages/lisansustu-programlari/302",
+          "pagerank": 0.0038377276162413947,
+          "out_degree": 150,
+          "transferred_mass": 2.174712315870124e-05
+        }
+      ]
+    },
+    {
+      "page_id": 131,
+      "url": "https://bogazici.edu.tr/tr/pages/ogrenci-kulupleri/145",
+      "title": "Öğrenci Kulüpleri",
+      "org_unit": "Student & Campus Info (Portal)",
+      "pagerank": 0.002658638457355312,
+      "pagerank_pct": 0.26586384573553123,
+      "in_degree": 162,
+      "out_degree": 177,
+      "pr_rank": 101,
+      "in_degree_rank": 38,
+      "rank_diff_in_minus_pr": -63,
+      "pr_per_inlink": 1.6411348502193286e-05,
+      "mean_linker_pr": 0.002364599824876712,
+      "mean_linker_out_degree": 148.62345679012347,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 59,
+          "url": "https://bogazici.edu.tr/tr/pages/lisansustu-programlari/302",
+          "pagerank": 0.0038377276162413947,
+          "out_degree": 150,
+          "transferred_mass": 2.174712315870124e-05
+        }
+      ]
+    },
+    {
+      "page_id": 95,
+      "url": "https://bogazici.edu.tr/tr/pages/kampuslerde-engellilik/136",
+      "title": "Kampüslerde Engellilik",
+      "org_unit": "Student & Campus Info (Portal)",
+      "pagerank": 0.002658638457355312,
+      "pagerank_pct": 0.26586384573553123,
+      "in_degree": 162,
+      "out_degree": 177,
+      "pr_rank": 101,
+      "in_degree_rank": 38,
+      "rank_diff_in_minus_pr": -63,
+      "pr_per_inlink": 1.6411348502193286e-05,
+      "mean_linker_pr": 0.0023645998248767123,
+      "mean_linker_out_degree": 148.62345679012347,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 59,
+          "url": "https://bogazici.edu.tr/tr/pages/lisansustu-programlari/302",
+          "pagerank": 0.0038377276162413947,
+          "out_degree": 150,
+          "transferred_mass": 2.174712315870124e-05
+        }
+      ]
+    },
+    {
+      "page_id": 87,
+      "url": "https://bogazici.edu.tr/tr/pages/acil-durum/117",
+      "title": "Acil Durum",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "pagerank": 0.002595961147366331,
+      "pagerank_pct": 0.2595961147366331,
+      "in_degree": 161,
+      "out_degree": 177,
+      "pr_rank": 104,
+      "in_degree_rank": 41,
+      "rank_diff_in_minus_pr": -63,
+      "pr_per_inlink": 1.6123982281778453e-05,
+      "mean_linker_pr": 0.002362648698562214,
+      "mean_linker_out_degree": 149.3167701863354,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 59,
+          "url": "https://bogazici.edu.tr/tr/pages/lisansustu-programlari/302",
+          "pagerank": 0.0038377276162413947,
+          "out_degree": 150,
+          "transferred_mass": 2.174712315870124e-05
+        }
+      ]
+    },
+    {
+      "page_id": 97,
+      "url": "https://bogazici.edu.tr/tr/pages/yesil-kampus/139",
+      "title": "Yeşil Kampüs",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "pagerank": 0.0027732748858582926,
+      "pagerank_pct": 0.2773274885858293,
+      "in_degree": 161,
+      "out_degree": 178,
+      "pr_rank": 89,
+      "in_degree_rank": 41,
+      "rank_diff_in_minus_pr": -48,
+      "pr_per_inlink": 1.7225309850051506e-05,
+      "mean_linker_pr": 0.002362383847995668,
+      "mean_linker_out_degree": 149.11801242236024,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 59,
+          "url": "https://bogazici.edu.tr/tr/pages/lisansustu-programlari/302",
+          "pagerank": 0.0038377276162413947,
+          "out_degree": 150,
+          "transferred_mass": 2.174712315870124e-05
+        }
+      ]
+    },
+    {
+      "page_id": 103,
+      "url": "https://sayilarla.bogazici.edu.tr/",
+      "title": "Sayılarla Boğaziçi",
+      "org_unit": "Boğaziçi in Numbers (Sayılarla)",
+      "pagerank": 0.002741408471499926,
+      "pagerank_pct": 0.2741408471499926,
+      "in_degree": 156,
+      "out_degree": 37,
+      "pr_rank": 97,
+      "in_degree_rank": 50,
+      "rank_diff_in_minus_pr": -47,
+      "pr_per_inlink": 1.757313122756363e-05,
+      "mean_linker_pr": 0.002436705776147209,
+      "mean_linker_out_degree": 148.91666666666666,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 19,
+          "url": "https://tanitim.bogazici.edu.tr/tr",
+          "pagerank": 0.004062395425642834,
+          "out_degree": 42,
+          "transferred_mass": 8.221514551896211e-05
+        }
+      ]
+    },
+    {
+      "page_id": 101,
+      "url": "https://bogazici.edu.tr/tr/pages/kultur-ve-sanat/150",
+      "title": "Kültür ve Sanat",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "pagerank": 0.002980551266256008,
+      "pagerank_pct": 0.2980551266256008,
+      "in_degree": 182,
+      "out_degree": 182,
+      "pr_rank": 66,
+      "in_degree_rank": 21,
+      "rank_diff_in_minus_pr": -45,
+      "pr_per_inlink": 1.6376655309098943e-05,
+      "mean_linker_pr": 0.002194242066430382,
+      "mean_linker_out_degree": 136.96703296703296,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 19,
+          "url": "https://tanitim.bogazici.edu.tr/tr",
+          "pagerank": 0.004062395425642834,
+          "out_degree": 42,
+          "transferred_mass": 8.221514551896211e-05
+        }
+      ]
+    },
+    {
+      "page_id": 73,
+      "url": "https://arastirma.bogazici.edu.tr/tr/arastirma-laboratuvarlari",
+      "title": "Araştırma Laboratuvarları | Boğaziçi Üniversitesi Araştırma",
+      "org_unit": "Office of Research (Araştırma)",
+      "pagerank": 0.0028280702382208717,
+      "pagerank_pct": 0.28280702382208717,
+      "in_degree": 157,
+      "out_degree": 8,
+      "pr_rank": 87,
+      "in_degree_rank": 47,
+      "rank_diff_in_minus_pr": -40,
+      "pr_per_inlink": 1.8013186230706188e-05,
+      "mean_linker_pr": 0.0024637084113142893,
+      "mean_linker_out_degree": 148.43312101910828,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 9,
+          "url": "https://bogazici.edu.tr/en",
+          "pagerank": 0.0053500851529861525,
+          "out_degree": 56,
+          "transferred_mass": 8.120664964353982e-05
+        }
+      ]
+    },
+    {
+      "page_id": 2,
+      "url": "https://ogrenciler.bogazici.edu.tr/tr",
+      "title": "Boğaziçi Üniversitesi Öğrenciler",
+      "org_unit": "Student Portal (Öğrenciler)",
+      "pagerank": 0.002905662845810994,
+      "pagerank_pct": 0.2905662845810994,
+      "in_degree": 166,
+      "out_degree": 78,
+      "pr_rank": 71,
+      "in_degree_rank": 36,
+      "rank_diff_in_minus_pr": -35,
+      "pr_per_inlink": 1.750399304705418e-05,
+      "mean_linker_pr": 0.0023366878324985936,
+      "mean_linker_out_degree": 146.10843373493975,
+      "top_linkers": [
+        {
+          "page_id": 0,
+          "url": "https://bogazici.edu.tr/tr",
+          "pagerank": 0.04230613137128046,
+          "out_degree": 152,
+          "transferred_mass": 0.00023658033990518678
+        },
+        {
+          "page_id": 40,
+          "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+          "pagerank": 0.0324585777582196,
+          "out_degree": 170,
+          "transferred_mass": 0.000162292888791098
+        },
+        {
+          "page_id": 5,
+          "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+          "pagerank": 0.019123766594268097,
+          "out_degree": 179,
+          "transferred_mass": 9.081118215155241e-05
+        },
+        {
+          "page_id": 18,
+          "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+          "pagerank": 0.005785117665476757,
+          "out_degree": 170,
+          "transferred_mass": 2.8925588327383787e-05
+        },
+        {
+          "page_id": 120,
+          "url": "https://oidb.bogazici.edu.tr/tr",
+          "pagerank": 0.004096580076802162,
+          "out_degree": 20,
+          "transferred_mass": 0.00017410465326409187
+        }
+      ]
+    }
+  ]
+}

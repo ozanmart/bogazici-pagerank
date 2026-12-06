@@ -1,0 +1,387 @@
+{
+  "ordered_datasets": [
+    "bogazici100",
+    "bogazici500",
+    "bogazici1000",
+    "bogazici5000"
+  ],
+  "dataset_summaries": [
+    {
+      "dataset_name": "bogazici100",
+      "n": 100,
+      "edges": 6795,
+      "density": 0.6795,
+      "dangling_pct": 3.0,
+      "unique_domains": 25,
+      "seed_url": "https://bogazici.edu.tr/tr",
+      "seed_pr": 0.05436059976867025,
+      "seed_rank": 1,
+      "top_url": "https://bogazici.edu.tr/tr",
+      "top_pr": 0.05436059976867025
+    },
+    {
+      "dataset_name": "bogazici500",
+      "n": 500,
+      "edges": 31725,
+      "density": 0.1269,
+      "dangling_pct": 3.0,
+      "unique_domains": 94,
+      "seed_url": "https://bogazici.edu.tr/tr",
+      "seed_pr": 0.04230613137128046,
+      "seed_rank": 1,
+      "top_url": "https://bogazici.edu.tr/tr",
+      "top_pr": 0.04230613137128046
+    },
+    {
+      "dataset_name": "bogazici1000",
+      "n": 1000,
+      "edges": 71989,
+      "density": 0.071989,
+      "dangling_pct": 2.6,
+      "unique_domains": 107,
+      "seed_url": "https://bogazici.edu.tr/tr",
+      "seed_pr": 0.02726359416027094,
+      "seed_rank": 1,
+      "top_url": "https://bogazici.edu.tr/tr",
+      "top_pr": 0.02726359416027094
+    },
+    {
+      "dataset_name": "bogazici5000",
+      "n": 5000,
+      "edges": 283318,
+      "density": 0.01133272,
+      "dangling_pct": 0.8,
+      "unique_domains": 198,
+      "seed_url": "https://bogazici.edu.tr/tr",
+      "seed_pr": 0.01788821662228628,
+      "seed_rank": 1,
+      "top_url": "https://bogazici.edu.tr/tr",
+      "top_pr": 0.01788821662228628
+    }
+  ],
+  "pairwise_comparisons": [
+    {
+      "dataset_a": "bogazici100",
+      "dataset_b": "bogazici500",
+      "shared_urls": 100,
+      "spearman_rho_shared": 0.8671011697926317,
+      "pearson_r_shared": 0.9607388120618541,
+      "top10_overlap": 8,
+      "top10_jaccard": 0.6666666666666666,
+      "top20_overlap": 11,
+      "top20_jaccard": 0.3793103448275862
+    },
+    {
+      "dataset_a": "bogazici100",
+      "dataset_b": "bogazici1000",
+      "shared_urls": 100,
+      "spearman_rho_shared": 0.8788474419060402,
+      "pearson_r_shared": 0.943382312936527,
+      "top10_overlap": 7,
+      "top10_jaccard": 0.5384615384615384,
+      "top20_overlap": 12,
+      "top20_jaccard": 0.42857142857142855
+    },
+    {
+      "dataset_a": "bogazici100",
+      "dataset_b": "bogazici5000",
+      "shared_urls": 100,
+      "spearman_rho_shared": 0.8753665109040916,
+      "pearson_r_shared": 0.8945089537383252,
+      "top10_overlap": 5,
+      "top10_jaccard": 0.3333333333333333,
+      "top20_overlap": 11,
+      "top20_jaccard": 0.3793103448275862
+    },
+    {
+      "dataset_a": "bogazici500",
+      "dataset_b": "bogazici1000",
+      "shared_urls": 500,
+      "spearman_rho_shared": 0.9672723610545675,
+      "pearson_r_shared": 0.9907528534429779,
+      "top10_overlap": 9,
+      "top10_jaccard": 0.8181818181818182,
+      "top20_overlap": 14,
+      "top20_jaccard": 0.5384615384615384
+    },
+    {
+      "dataset_a": "bogazici500",
+      "dataset_b": "bogazici5000",
+      "shared_urls": 500,
+      "spearman_rho_shared": 0.8923918065868794,
+      "pearson_r_shared": 0.9648213833729178,
+      "top10_overlap": 7,
+      "top10_jaccard": 0.5384615384615384,
+      "top20_overlap": 14,
+      "top20_jaccard": 0.5384615384615384
+    },
+    {
+      "dataset_a": "bogazici1000",
+      "dataset_b": "bogazici5000",
+      "shared_urls": 1000,
+      "spearman_rho_shared": 0.9196813028514151,
+      "pearson_r_shared": 0.961987376496972,
+      "top10_overlap": 7,
+      "top10_jaccard": 0.5384615384615384,
+      "top20_overlap": 16,
+      "top20_jaccard": 0.6666666666666666
+    }
+  ],
+  "shared_url_trajectories": [
+    {
+      "url": "https://bogazici.edu.tr/tr",
+      "title": "T.C. Boğaziçi Üniversitesi",
+      "org_unit": "Boğaziçi University Homepage",
+      "ranks_by_dataset": {
+        "bogazici100": 1,
+        "bogazici500": 1,
+        "bogazici1000": 1,
+        "bogazici5000": 1
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.05436059976867025,
+        "bogazici500": 0.04230613137128046,
+        "bogazici1000": 0.02726359416027094,
+        "bogazici5000": 0.01788821662228628
+      }
+    },
+    {
+      "url": "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+      "title": "Kişisel Verilerin Korunması",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "ranks_by_dataset": {
+        "bogazici100": 2,
+        "bogazici500": 2,
+        "bogazici1000": 2,
+        "bogazici5000": 4
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.04868255639007936,
+        "bogazici500": 0.0324585777582196,
+        "bogazici1000": 0.020496123326554965,
+        "bogazici5000": 0.01258303521368612
+      }
+    },
+    {
+      "url": "https://sanaltur.bogazici.edu.tr/",
+      "title": "Boğaziçi Üniversitesi 360 sanal tur",
+      "org_unit": "Virtual Campus Tour (Sanal Tur)",
+      "ranks_by_dataset": {
+        "bogazici100": 5,
+        "bogazici500": 3,
+        "bogazici1000": 3,
+        "bogazici5000": 2
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.026342346264790192,
+        "bogazici500": 0.024838947643080908,
+        "bogazici1000": 0.017530431100235912,
+        "bogazici5000": 0.014322519648333396
+      }
+    },
+    {
+      "url": "https://cbs.bogazici.edu.tr/rehber",
+      "title": "(Untitled)",
+      "org_unit": "Campus GIS / Directory (CBS)",
+      "ranks_by_dataset": {
+        "bogazici100": 4,
+        "bogazici500": 4,
+        "bogazici1000": 4,
+        "bogazici5000": 3
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.029573098376289,
+        "bogazici500": 0.02333465667012234,
+        "bogazici1000": 0.016715563352343053,
+        "bogazici5000": 0.013995680237135525
+      }
+    },
+    {
+      "url": "https://bogazici.edu.tr/tr/pages/ulasim-park/138",
+      "title": "Ulaşım / Park",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "ranks_by_dataset": {
+        "bogazici100": 6,
+        "bogazici500": 5,
+        "bogazici1000": 5,
+        "bogazici5000": 5
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.02325688553894181,
+        "bogazici500": 0.019123766594268097,
+        "bogazici1000": 0.013286705732141515,
+        "bogazici5000": 0.009910812130497172
+      }
+    },
+    {
+      "url": "https://arastirma.bogazici.edu.tr/",
+      "title": "Boğaziçi Üniversitesi Araştırma — Araştırma, bilgi üretimi ve inovasyon",
+      "org_unit": "Office of Research (Araştırma)",
+      "ranks_by_dataset": {
+        "bogazici100": 3,
+        "bogazici500": 7,
+        "bogazici1000": 7,
+        "bogazici5000": 12
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.030158773518180713,
+        "bogazici500": 0.011904601636173573,
+        "bogazici1000": 0.006908932680462868,
+        "bogazici5000": 0.0034029748881234446
+      }
+    },
+    {
+      "url": "https://tto.bogazici.edu.tr/tr",
+      "title": "Teknoloji Transfer Ofisi",
+      "org_unit": "Technology Transfer Office (TTO)",
+      "ranks_by_dataset": {
+        "bogazici100": 7,
+        "bogazici500": 9,
+        "bogazici1000": 9,
+        "bogazici5000": 13
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.023009546589786666,
+        "bogazici500": 0.010409642112858077,
+        "bogazici1000": 0.006562096775871846,
+        "bogazici5000": 0.0033861465720356042
+      }
+    },
+    {
+      "url": "https://arastirma.bogazici.edu.tr/projeler",
+      "title": "Araştırma Projeleri Veritabanı | Boğaziçi Üniversitesi Araştırma",
+      "org_unit": "Office of Research (Araştırma)",
+      "ranks_by_dataset": {
+        "bogazici100": 8,
+        "bogazici500": 10,
+        "bogazici1000": 14,
+        "bogazici5000": 19
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.02201118299083207,
+        "bogazici500": 0.008041334741567794,
+        "bogazici1000": 0.003874258980509252,
+        "bogazici5000": 0.0021112398995726304
+      }
+    },
+    {
+      "url": "https://burehber.bogazici.edu.tr/",
+      "title": "BURehber | Boğaziçi Üniversitesi Rehber",
+      "org_unit": "University Directory (BÜRehber)",
+      "ranks_by_dataset": {
+        "bogazici100": 12,
+        "bogazici500": 12,
+        "bogazici1000": 10,
+        "bogazici5000": 17
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.01140265451106073,
+        "bogazici500": 0.0066621827917841235,
+        "bogazici1000": 0.004357267024747672,
+        "bogazici5000": 0.0023167959037981153
+      }
+    },
+    {
+      "url": "https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262",
+      "title": "Sayılarla Boğaziçi Üniversitesi",
+      "org_unit": "Boğaziçi Main Portal (General)",
+      "ranks_by_dataset": {
+        "bogazici100": 32,
+        "bogazici500": 16,
+        "bogazici1000": 16,
+        "bogazici5000": 18
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.008264955990504794,
+        "bogazici500": 0.005785117665476757,
+        "bogazici1000": 0.003794654543277005,
+        "bogazici5000": 0.0021352776862287324
+      }
+    },
+    {
+      "url": "https://akademiktakvim.bogazici.edu.tr/tr/events/akademik",
+      "title": "Akademik Takvim",
+      "org_unit": "Academic Calendar",
+      "ranks_by_dataset": {
+        "bogazici100": 10,
+        "bogazici500": 17,
+        "bogazici1000": 22,
+        "bogazici5000": 20
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.012292650051422807,
+        "bogazici500": 0.0057494105746146995,
+        "bogazici1000": 0.003381031931585091,
+        "bogazici5000": 0.0020581192349127322
+      }
+    },
+    {
+      "url": "https://mezun.bogazici.edu.tr/tr",
+      "title": "Mezunlar Ofisi",
+      "org_unit": "Alumni Office",
+      "ranks_by_dataset": {
+        "bogazici100": 65,
+        "bogazici500": 18,
+        "bogazici1000": 23,
+        "bogazici5000": 24
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.007287681430694992,
+        "bogazici500": 0.005416790347389456,
+        "bogazici1000": 0.003080222281381663,
+        "bogazici5000": 0.0017333356771934796
+      }
+    },
+    {
+      "url": "https://bogazici.edu.tr/en",
+      "title": "Boğaziçi University",
+      "org_unit": "Boğaziçi University Homepage",
+      "ranks_by_dataset": {
+        "bogazici100": 18,
+        "bogazici500": 20,
+        "bogazici1000": 11,
+        "bogazici5000": 9
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.009714711558126695,
+        "bogazici500": 0.0053500851529861525,
+        "bogazici1000": 0.004127494175710797,
+        "bogazici5000": 0.004171574442252128
+      }
+    },
+    {
+      "url": "https://bilgiedinme.bogazici.edu.tr/tr",
+      "title": "Bilgi Edinme Birimi",
+      "org_unit": "Right to Information Office (Bilgi Edinme)",
+      "ranks_by_dataset": {
+        "bogazici100": 13,
+        "bogazici500": 21,
+        "bogazici1000": 18,
+        "bogazici5000": 22
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.01129381267517042,
+        "bogazici500": 0.005265257944257386,
+        "bogazici1000": 0.0035925787364513985,
+        "bogazici5000": 0.0018458891907293664
+      }
+    },
+    {
+      "url": "https://yadyok.bogazici.edu.tr/tr",
+      "title": "Yabancı Diller Yüksekokulu",
+      "org_unit": "School of Foreign Languages (YADYOK)",
+      "ranks_by_dataset": {
+        "bogazici100": 26,
+        "bogazici500": 23,
+        "bogazici1000": 20,
+        "bogazici5000": 16
+      },
+      "pr_by_dataset": {
+        "bogazici100": 0.008679930135158042,
+        "bogazici500": 0.004754786945900786,
+        "bogazici1000": 0.0035512166836143824,
+        "bogazici5000": 0.0023950171416532162
+      }
+    }
+  ]
+}

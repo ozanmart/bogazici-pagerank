@@ -1,0 +1,31 @@
+rank,page_id,pagerank,pagerank_pct,in_degree,out_degree,title,url,org_unit,org_category,domain,crawl_depth
+1,0,0.02726359416027094,2.726359416027094,885,152,T.C. Boğaziçi Üniversitesi,https://bogazici.edu.tr/tr,Boğaziçi University Homepage,Central University,bogazici.edu.tr,0
+2,40,0.020496123326554965,2.0496123326554967,793,189,Kişisel Verilerin Korunması,https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155,Boğaziçi Main Portal (General),Central University,bogazici.edu.tr,1
+3,94,0.017530431100235912,1.7530431100235913,770,0,Boğaziçi Üniversitesi 360 sanal tur,https://sanaltur.bogazici.edu.tr/,Virtual Campus Tour (Sanal Tur),"News, Media & Campus Life",sanaltur.bogazici.edu.tr,1
+4,4,0.016715563352343053,1.6715563352343052,770,0,(Untitled),https://cbs.bogazici.edu.tr/rehber,Campus GIS / Directory (CBS),Library & Information Services,cbs.bogazici.edu.tr,1
+5,5,0.013286705732141515,1.3286705732141515,636,179,Ulaşım / Park,https://bogazici.edu.tr/tr/pages/ulasim-park/138,Boğaziçi Main Portal (General),Central University,bogazici.edu.tr,1
+6,107,0.00984330678476516,0.984330678476516,369,14,Bilgi İşlem Daire Başkanlığı,https://bilgiislem.bogazici.edu.tr/tr,Information Technology (Bilgi İşlem / CC),Library & Information Services,bilgiislem.bogazici.edu.tr,1
+7,70,0.006908932680462868,0.6908932680462868,477,62,"Boğaziçi Üniversitesi Araştırma — Araştırma, bilgi üretimi ve inovasyon",https://arastirma.bogazici.edu.tr/,Office of Research (Araştırma),Research Center / Lab,arastirma.bogazici.edu.tr,1
+8,114,0.006896558795792893,0.6896558795792893,397,4,Boğaziçi Üniversitesi Yaşamboyu Eğitim Merkezi,https://buyem.bogazici.edu.tr/,Lifelong Learning Center (BÜYEM),Research Center / Lab,buyem.bogazici.edu.tr,1
+9,77,0.006562096775871846,0.6562096775871846,286,23,Teknoloji Transfer Ofisi,https://tto.bogazici.edu.tr/tr,Technology Transfer Office (TTO),Research Center / Lab,tto.bogazici.edu.tr,1
+10,6,0.004357267024747672,0.43572670247476725,378,6,BURehber | Boğaziçi Üniversitesi Rehber,https://burehber.bogazici.edu.tr/,University Directory (BÜRehber),Library & Information Services,burehber.bogazici.edu.tr,1
+11,9,0.004127494175710797,0.41274941757107975,331,141,Boğaziçi University,https://bogazici.edu.tr/en,Boğaziçi University Homepage,Central University,bogazici.edu.tr,1
+12,782,0.004033578526629645,0.4033578526629645,22,17,Boğaziçi University International Agreements,https://ia.bogazici.edu.tr/index.php,International Affairs,Student & Academic Services,ia.bogazici.edu.tr,2
+13,122,0.003969173323590513,0.3969173323590513,318,36,Haberler Boğaziçi Üniversitesi,https://haberler.bogazici.edu.tr/tr,Boğaziçi News (Haberler),"News, Media & Campus Life",haberler.bogazici.edu.tr,1
+14,74,0.003874258980509252,0.3874258980509252,340,47,Araştırma Projeleri Veritabanı | Boğaziçi Üniversitesi Araştırma,https://arastirma.bogazici.edu.tr/projeler,Office of Research (Araştırma),Research Center / Lab,arastirma.bogazici.edu.tr,1
+15,117,0.0038277666616963234,0.38277666616963235,353,0,Kurum Dışı Erişim Bilgi Sayfası,https://access-limit.bogazici.edu.tr/,access-limit (access-limit.bogazici.edu.tr),Other / Unclassified,access-limit.bogazici.edu.tr,1
+16,18,0.003794654543277005,0.3794654543277005,284,189,Sayılarla Boğaziçi Üniversitesi,https://bogazici.edu.tr/tr/pages/sayilarla-bogazici-universitesi/262,Boğaziçi Main Portal (General),Central University,bogazici.edu.tr,1
+17,71,0.003760380826600069,0.3760380826600069,349,43,Boğaziçi'nde Bilim — Boğaziçi Üniversitesi'nden bilim ve araştırma haberleri,https://bogazicindebilim.bogazici.edu.tr/,Boğaziçi Science Outreach (Boğaziçi'nde Bilim),Research Center / Lab,bogazicindebilim.bogazici.edu.tr,1
+18,24,0.0035925787364513985,0.35925787364513984,322,17,Bilgi Edinme Birimi,https://bilgiedinme.bogazici.edu.tr/tr,Right to Information Office (Bilgi Edinme),Administrative Unit,bilgiedinme.bogazici.edu.tr,1
+19,111,0.0035789901707128494,0.35789901707128496,326,21,"Sağlık, Kültür ve Spor Daire Başkanlığı",https://sks.bogazici.edu.tr/tr,"Health, Culture & Sports Dept. (SKS)",Administrative Unit,sks.bogazici.edu.tr,1
+20,63,0.0035512166836143824,0.3551216683614382,398,69,Yabancı Diller Yüksekokulu,https://yadyok.bogazici.edu.tr/tr,School of Foreign Languages (YADYOK),Faculty / Institute / School,yadyok.bogazici.edu.tr,1
+21,82,0.0035317369941496464,0.3531736994149646,387,25,Office of International Relations,https://intl.bogazici.edu.tr/en,Office of International Relations,Student & Academic Services,intl.bogazici.edu.tr,1
+22,66,0.003381031931585091,0.33810319315850906,310,58,Akademik Takvim,https://akademiktakvim.bogazici.edu.tr/tr/events/akademik,Academic Calendar,Student & Academic Services,akademiktakvim.bogazici.edu.tr,1
+23,3,0.003080222281381663,0.30802222813816627,284,86,Mezunlar Ofisi,https://mezun.bogazici.edu.tr/tr,Alumni Office,"News, Media & Campus Life",mezun.bogazici.edu.tr,1
+24,136,0.0030644698460372153,0.30644698460372155,209,48,Boğaziçi Üniversitesi - Etkinlikler,https://takvim.bogazici.edu.tr/tr,University Events Calendar,Student & Academic Services,takvim.bogazici.edu.tr,1
+25,783,0.0029721104932555163,0.29721104932555165,22,2,About,https://ia.bogazici.edu.tr/about.php,International Affairs,Student & Academic Services,ia.bogazici.edu.tr,2
+26,92,0.002933565439016445,0.2933565439016445,270,23,Sağlık ve Rehberlik Şube Müdürlüğü,https://mediko.bogazici.edu.tr/tr,Health Center (Mediko),Student & Academic Services,mediko.bogazici.edu.tr,1
+27,340,0.0029176155491613762,0.29176155491613764,132,142,Transportation / Park,https://bogazici.edu.tr/en/pages/transportation-park/735,Boğaziçi Main Portal (General),Central University,bogazici.edu.tr,2
+28,721,0.0028547772040873713,0.28547772040873715,131,141,Protection of Personal Data,https://bogazici.edu.tr/en/pages/protection-of-personal-data/571,Boğaziçi Main Portal (General),Central University,bogazici.edu.tr,2
+29,164,0.0028133961123949615,0.28133961123949613,167,47,Uygulama ve Araştırma Merkezleri | Boğaziçi Üniversitesi Araştırma,https://arastirma.bogazici.edu.tr/arastirma-merkezleri,Office of Research (Araştırma),Research Center / Lab,arastirma.bogazici.edu.tr,2
+30,19,0.0027969683533062557,0.27969683533062556,380,57,Boğaziçi Üniversitesi Tanıtım,https://tanitim.bogazici.edu.tr/tr,University Promotion / Admissions (Tanıtım),Student & Academic Services,tanitim.bogazici.edu.tr,1

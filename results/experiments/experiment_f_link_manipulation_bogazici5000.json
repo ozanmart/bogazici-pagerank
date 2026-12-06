@@ -1,0 +1,198 @@
+{
+  "dataset_name": "bogazici5000",
+  "target_page": {
+    "page_id": 4644,
+    "url": "https://bogazicindebilim.bogazici.edu.tr/blog/matematik",
+    "title": "Matematik | Boğaziçi'nde Bilim",
+    "org_unit": "Boğaziçi Science Outreach (Boğaziçi'nde Bilim)",
+    "baseline_pr": 5.104615459295466e-05,
+    "baseline_rank": 3751,
+    "in_degree": 6,
+    "out_degree": 130
+  },
+  "single_link_comparison": {
+    "from_top_hub": {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.00015048465779653417,
+      "target_abs_gain": 9.94385032035795e-05,
+      "target_rel_gain_pct": 194.80116376347752,
+      "target_old_rank": 3751,
+      "target_new_rank": 1994,
+      "target_rank_improvement": 1757,
+      "scenario": "add_link_from_top_hub",
+      "source_id": 0,
+      "source_url": "https://bogazici.edu.tr/tr",
+      "source_pr": 0.01788821662228628,
+      "source_out_degree_before": 152
+    },
+    "from_low_ranked": {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 6.418531934954732e-05,
+      "target_abs_gain": 1.3139164756592657e-05,
+      "target_rel_gain_pct": 25.739773860274504,
+      "target_old_rank": 3751,
+      "target_new_rank": 3195,
+      "target_rank_improvement": 556,
+      "scenario": "add_link_from_low_ranked_page",
+      "source_id": 3448,
+      "source_url": "http://www.koeri.boun.edu.tr/scripts/lst0.asp",
+      "source_pr": 4.632692607555055e-05,
+      "source_out_degree_before": 2
+    },
+    "gain_ratio_top_vs_low": 7.568099270060954
+  },
+  "outlink_dilution_curve": [
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.00015048465779653417,
+      "target_abs_gain": 9.94385032035795e-05,
+      "target_rel_gain_pct": 194.80116376347752,
+      "target_old_rank": 3751,
+      "target_new_rank": 1994,
+      "target_rank_improvement": 1757,
+      "extra_outlinks_added": 0,
+      "hub_total_out_degree": 153
+    },
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.0001473930364485183,
+      "target_abs_gain": 9.634688185556365e-05,
+      "target_rel_gain_pct": 188.7446422239636,
+      "target_old_rank": 3751,
+      "target_new_rank": 2058,
+      "target_rank_improvement": 1693,
+      "extra_outlinks_added": 5,
+      "hub_total_out_degree": 158
+    },
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.000141715432355188,
+      "target_abs_gain": 9.066927776223333e-05,
+      "target_rel_gain_pct": 177.62215094405448,
+      "target_old_rank": 3751,
+      "target_new_rank": 2113,
+      "target_rank_improvement": 1638,
+      "extra_outlinks_added": 15,
+      "hub_total_out_degree": 168
+    },
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.00013439064822041015,
+      "target_abs_gain": 8.334449362745549e-05,
+      "target_rel_gain_pct": 163.27281514552837,
+      "target_old_rank": 3751,
+      "target_new_rank": 2251,
+      "target_rank_improvement": 1500,
+      "extra_outlinks_added": 30,
+      "hub_total_out_degree": 183
+    },
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.00012237366352780727,
+      "target_abs_gain": 7.132750893485261e-05,
+      "target_rel_gain_pct": 139.73140485041975,
+      "target_old_rank": 3751,
+      "target_new_rank": 2465,
+      "target_rank_improvement": 1286,
+      "extra_outlinks_added": 60,
+      "hub_total_out_degree": 213
+    },
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 0.00010691490519384039,
+      "target_abs_gain": 5.586875060088573e-05,
+      "target_rel_gain_pct": 109.44752067298067,
+      "target_old_rank": 3751,
+      "target_new_rank": 2618,
+      "target_rank_improvement": 1133,
+      "extra_outlinks_added": 120,
+      "hub_total_out_degree": 273
+    },
+    {
+      "target_old_pr": 5.104615459295466e-05,
+      "target_new_pr": 8.878496228854177e-05,
+      "target_abs_gain": 3.773880769558711e-05,
+      "target_rel_gain_pct": 73.93075540463099,
+      "target_old_rank": 3751,
+      "target_new_rank": 2837,
+      "target_rank_improvement": 914,
+      "extra_outlinks_added": 250,
+      "hub_total_out_degree": 403
+    }
+  ],
+  "artificial_cluster_simulations": [
+    {
+      "cluster_size_m": 5,
+      "baseline_target_pr": 5.104615459295466e-05,
+      "baseline_target_rank": 3751,
+      "isolated_clique_target_pr": 0.00014731253278970084,
+      "isolated_clique_target_rank_in_orig": 2054,
+      "isolated_clique_rel_gain_pct": 188.58693463666464,
+      "mutual_loop_target_pr": 0.0001498146705448048,
+      "mutual_loop_target_rank_in_orig": 2032,
+      "mutual_loop_rel_gain_pct": 193.4886510833905,
+      "hub_endorsed_clique_target_pr": 0.00020006738972519602,
+      "hub_endorsed_clique_target_rank_in_orig": 1318,
+      "hub_endorsed_clique_rel_gain_pct": 291.93430204595495
+    },
+    {
+      "cluster_size_m": 10,
+      "baseline_target_pr": 5.104615459295466e-05,
+      "baseline_target_rank": 3751,
+      "isolated_clique_target_pr": 0.00018193548411857282,
+      "isolated_clique_target_rank_in_orig": 1544,
+      "isolated_clique_rel_gain_pct": 256.41369182328845,
+      "mutual_loop_target_pr": 0.0001860098995780467,
+      "mutual_loop_target_rank_in_orig": 1397,
+      "mutual_loop_rel_gain_pct": 264.3955182546103,
+      "hub_endorsed_clique_target_pr": 0.00021780113961996283,
+      "hub_endorsed_clique_target_rank_in_orig": 1207,
+      "hub_endorsed_clique_rel_gain_pct": 326.6749206805551
+    },
+    {
+      "cluster_size_m": 25,
+      "baseline_target_pr": 5.104615459295466e-05,
+      "baseline_target_rank": 3751,
+      "isolated_clique_target_pr": 0.00021746270121278274,
+      "isolated_clique_target_rank_in_orig": 1203,
+      "isolated_clique_rel_gain_pct": 326.0119159745614,
+      "mutual_loop_target_pr": 0.00022307940337993213,
+      "mutual_loop_target_rank_in_orig": 1170,
+      "mutual_loop_rel_gain_pct": 337.01509968533713,
+      "hub_endorsed_clique_target_pr": 0.00023570317704488432,
+      "hub_endorsed_clique_target_rank_in_orig": 1078,
+      "hub_endorsed_clique_rel_gain_pct": 361.7452165092488
+    },
+    {
+      "cluster_size_m": 50,
+      "baseline_target_pr": 5.104615459295466e-05,
+      "baseline_target_rank": 3751,
+      "isolated_clique_target_pr": 0.0002330347619929116,
+      "isolated_clique_target_rank_in_orig": 1080,
+      "isolated_clique_rel_gain_pct": 356.51776093840147,
+      "mutual_loop_target_pr": 0.00023870284736513442,
+      "mutual_loop_target_rank_in_orig": 1035,
+      "mutual_loop_rel_gain_pct": 367.62160493491893,
+      "hub_endorsed_clique_target_pr": 0.00024300805059471184,
+      "hub_endorsed_clique_target_rank_in_orig": 955,
+      "hub_endorsed_clique_rel_gain_pct": 376.0555472443982
+    }
+  ],
+  "link_removal_simulation": {
+    "target_old_pr": 0.013995680237135525,
+    "target_new_pr": 0.01379120464111056,
+    "target_abs_gain": -0.0002044755960249646,
+    "target_rel_gain_pct": -1.4609907668683229,
+    "target_old_rank": 3,
+    "target_new_rank": 3,
+    "target_rank_improvement": 0,
+    "scenario": "remove_top3_incoming_links_from_rank3_page",
+    "target_id": 4,
+    "target_url": "https://cbs.bogazici.edu.tr/rehber",
+    "removed_source_urls": [
+      "https://bogazici.edu.tr/tr",
+      "https://bogazici.edu.tr/tr/pages/kisisel-verilerin-korunmasi/155",
+      "https://bogazici.edu.tr/tr/pages/ulasim-park/138"
+    ]
+  }
+}

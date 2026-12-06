@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bogazici-pagerank"
+version = "1.0.0"
+description = "Replicating and extending Cleve Moler's Harvard500 PageRank experiment on Boğaziçi University's web graph using numerical linear algebra."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=5.0.0",
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "networkx>=3.2.0",
+    "pandas>=2.2.0",
+    "pyarrow>=15.0.0",
+    "matplotlib>=3.8.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+bogazici-pagerank = "src.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
